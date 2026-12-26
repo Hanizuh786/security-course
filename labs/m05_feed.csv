@@ -1,0 +1,5 @@
+indicator,type,confidence,last_seen,context
+cdn-sync.example,domain,90,2026-03-08,Command-and-control domain used after stolen VPN logins
+203.0.113.66,ip,70,2026-03-09,Password spraying source against health sector VPNs
+updates.example,domain,15,2024-01-02,Reported once by an anonymous user two years ago
+198.51.100.9,ip,60,2026-02-20,Scanner looking for exposed remote desktop

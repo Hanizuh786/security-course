@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>20 Days to Offensive Security</title>
+<meta name="claude:search" content="A 20-day hands-on offensive security course for a full-stack developer. Read daily lessons, run local labs, and take quizzes covering web and API hacking, payment-gateway security, data protection, and AI/LLM security, ending in a penetration-test report. A dark, self-paced ethical-hacking curriculum and bootcamp.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#1a0f1f; --panel:#241631; --panel2:#2d1c3d; --line:rgba(255,255,255,.12);
+  --ink:#f3eef6; --mut:#b9a9c6; --rose:#ff8fa3; --dusk:#b79ad6;
+  --code:#120a18;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:var(--rose)}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:1.4em 0 .5em}
+h1{font-weight:300}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{padding:34px 0 20px;border-bottom:1px solid var(--line)}
+.kicker{font:600 13px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);margin:0 0 14px}
+header.top h1{font-size:clamp(34px,6vw,60px);margin:0 0 .2em}
+header.top p{color:var(--mut);max-width:60ch;margin:.4em 0 0;font-size:17px}
+.bar{height:8px;border-radius:99px;background:var(--panel2);margin-top:22px;overflow:hidden}
+.bar>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--dusk),var(--rose));transition:width .4s}
+.barlabel{font:600 13px Inter;color:var(--mut);margin-top:8px}
+
+/* hero map of 20 days */
+.map{padding:26px 0 8px}
+.map h2{font-size:15px;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);font-family:Inter;font-weight:600;margin:.2em 0 1em}
+.tracks{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.track h3{font-size:13px;font-family:Inter;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tc,var(--dusk));margin:0 0 .7em;display:flex;align-items:center;gap:8px}
+.track h3::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--tc,var(--dusk))}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;flex-direction:column;gap:2px;padding:10px 12px;min-width:110px;min-height:44px;
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;cursor:pointer;color:var(--ink);
+  text-align:left;font:inherit;transition:border-color .15s,transform .05s}
+.chip:hover{border-color:var(--tc,var(--dusk))}
+.chip:active{transform:translateY(1px)}
+.chip b{font:600 12px Inter;letter-spacing:.06em;color:var(--tc,var(--dusk))}
+.chip span{font-size:13px;color:var(--ink);line-height:1.25}
+.chip.done{border-color:var(--tc,var(--dusk))}
+.chip.done b::after{content:" ✓"}
+
+main{display:grid;grid-template-columns:1fr;gap:28px;padding:28px 0 80px}
+@media(min-width:900px){main{grid-template-columns:230px 1fr}}
+nav.days{align-self:start}
+@media(min-width:900px){nav.days{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}}
+nav.days ol{list-style:none;margin:0;padding:0}
+nav.days button{width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;
+  color:var(--mut);font:inherit;padding:7px 10px;cursor:pointer;border-radius:0 8px 8px 0;display:flex;gap:9px}
+nav.days button:hover{color:var(--ink);background:var(--panel)}
+nav.days button[aria-current=true]{color:var(--ink);border-left-color:var(--rose);background:var(--panel)}
+nav.days button i{font-style:normal;font:600 12px "JetBrains Mono",monospace;color:var(--dusk);min-width:22px}
+nav.days button.done i{color:var(--rose)}
+
+article{min-width:0}
+article h2{font-size:clamp(26px,4vw,38px)}
+article h3{font-size:21px;color:var(--ink)}
+article p,article li{color:var(--ink)}
+article blockquote{margin:1.2em 0;padding:14px 18px;background:var(--panel);border-left:3px solid var(--rose);border-radius:0 10px 10px 0;color:var(--ink)}
+article blockquote p{margin:.3em 0}
+article code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:var(--panel2);padding:.12em .4em;border-radius:5px;overflow-wrap:anywhere}
+article pre{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto}
+article pre code{background:none;padding:0;font-size:13px;line-height:1.55}
+article table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:14px}
+.tablewrap{overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+article th{background:var(--panel2);font-weight:600}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+
+.quiz{margin:1.4em 0;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.quiz>h4{margin:0 0 2px;font:600 13px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--rose)}
+.q{margin:16px 0 0}
+.q p.qt{font-weight:600;margin:0 0 8px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:11px 13px;min-height:44px;
+  background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--dusk)}
+.opt:disabled{cursor:default;opacity:1}
+.opt.right{border-color:#79d6a0;background:rgba(121,214,160,.13)}
+.opt.wrong{border-color:var(--rose);background:rgba(255,143,163,.13)}
+.expl{margin:8px 0 0;font-size:14px;color:var(--mut);display:none}
+.expl.show{display:block}
+.expl::before{content:"Why: ";color:var(--dusk);font-weight:600}
+
+.pager{display:flex;justify-content:space-between;gap:12px;margin:34px 0 0}
+.btn{font:600 15px Inter;padding:12px 18px;min-height:44px;border-radius:11px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--rose);color:#2a0f17;border-color:var(--rose)}
+.btn:disabled{opacity:.4;cursor:default}
+.loading{color:var(--mut);padding:40px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <p class="kicker">Ethical hacking · from zero to job-ready</p>
+    <h1>20 Days to Offensive Security</h1>
+    <p>A hands-on path for full-stack developers: attack and fix real web, API, payment, data and AI systems on your own machine, and finish with a penetration-test report for your resume.</p>
+    <div class="bar"><span id="barfill"></span></div>
+    <div class="barlabel" id="barlabel">0 of 21 days complete</div>
+  </header>
+
+  <section class="map">
+    <h2>The 20-day map — click any day to begin</h2>
+    <div class="tracks" id="tracks"></div>
+  </section>
+
+  <main>
+    <nav class="days"><ol id="daylist"></ol></nav>
+    <article id="content"><p class="loading">Pick a day above to start.</p></article>
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/14.1.3/marked.min.js"></script>
+<script>
+{
+  const DAYS = [
+    [0,"Start here","Orientation","#b79ad6"],
+    [1,"How to think about security","Foundations","#b79ad6"],
+    [2,"Reconnaissance","Recon","#7bb6b0"],
+    [3,"Scanning & findings report","Recon","#7bb6b0"],
+    [4,"Cryptography & PKI","Foundations","#b79ad6"],
+    [5,"Auth & session attacks","Auth","#7bb6b0"],
+    [6,"SQL injection","Web & API","#ff8fa3"],
+    [7,"XSS & client side","Web & API","#ff8fa3"],
+    [8,"Access control / IDOR / BOLA","Web & API","#ff8fa3"],
+    [9,"SSRF & server-side","Web & API","#ff8fa3"],
+    [10,"Supply chain & CI/CD","Web & API","#ff8fa3"],
+    [11,"Payments I: prices & orders","Payments","#e0b15a"],
+    [12,"Payments II: webhooks & PCI","Payments","#e0b15a"],
+    [13,"Data I: how data is stolen","Data","#9a8fd8"],
+    [14,"Data II: protect & comply","Data","#9a8fd8"],
+    [15,"Cloud & infrastructure","Infrastructure","#7a9ad8"],
+    [16,"AI security I: prompt injection","AI security","#d87ab0"],
+    [17,"AI security II: RAG & agents","AI security","#d87ab0"],
+    [18,"Detection & monitoring","Blue team","#7ad6b0"],
+    [19,"Incident response","Blue team","#7ad6b0"],
+    [20,"Capstone & report","Capstone","#f3eef6"],
+  ];
+  const KEY="osec.progress.v1";
+  const content=document.getElementById("content");
+  let done=load(), current=null, cache={};
+
+  function load(){ try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}} }
+  function save(){ try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){} }
+  function pad(n){ return n===0?"D0":"D"+n }
+
+  function renderMap(){
+    const order=[], byTrack={};
+    for(const d of DAYS){ if(!byTrack[d[2]]){byTrack[d[2]]=[];order.push(d[2])} byTrack[d[2]].push(d) }
+    document.getElementById("tracks").innerHTML=order.map(t=>{
+      const col=byTrack[t][0][3];
+      const chips=byTrack[t].map(d=>
+        `<button class="chip ${done[d[0]]?'done':''}" style="--tc:${col}" data-day="${d[0]}">
+           <b>${pad(d[0])}</b><span>${esc(d[1])}</span></button>`).join("");
+      return `<div class="track" style="--tc:${col}"><h3>${esc(t)}</h3><div class="chips">${chips}</div></div>`;
+    }).join("");
+  }
+  function renderNav(){
+    document.getElementById("daylist").innerHTML=DAYS.map(d=>
+      `<li><button data-day="${d[0]}" class="${done[d[0]]?'done':''}" aria-current="${current===d[0]}">
+        <i>${pad(d[0])}</i><span>${esc(d[1])}</span></button></li>`).join("");
+  }
+  function progress(){
+    const n=DAYS.filter(d=>done[d[0]]).length;
+    document.getElementById("barfill").style.width=(n/DAYS.length*100)+"%";
+    document.getElementById("barlabel").textContent=`${n} of ${DAYS.length} days complete`;
+  }
+  function esc(s){ return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])) }
+
+  function parseQuiz(block){
+    const qs=[]; let cur=null;
+    for(const raw of block.split("\n")){
+      const line=raw.trim(); if(!line) continue;
+      if(line.startsWith("Q:")){ cur={q:line.slice(2).trim(),opts:[],ans:-1,expl:""}; qs.push(cur); }
+      else if(cur&&(line.startsWith("- ")||line.startsWith("* "))){
+        if(line[0]==="*") cur.ans=cur.opts.length; cur.opts.push(line.slice(2).trim());
+      } else if(cur&&line.startsWith(">")) cur.expl=line.slice(1).trim();
+    }
+    return qs;
+  }
+  function quizHTML(qs,dayNum){
+    const items=qs.map((q,qi)=>{
+      const opts=q.opts.map((o,oi)=>`<button class="opt" data-q="${qi}" data-o="${oi}">${esc(o)}</button>`).join("");
+      return `<div class="q" data-ans="${q.ans}"><p class="qt">${esc(q.q)}</p>${opts}<p class="expl">${esc(q.expl)}</p></div>`;
+    }).join("");
+    return `<div class="quiz" data-day="${dayNum}"><h4>Check yourself</h4>${items}</div>`;
+  }
+
+  async function open(n){
+    current=n; renderNav(); renderMap();
+    window.scrollTo({top:0,behavior:"instant"});
+    content.innerHTML='<p class="loading">Loading…</p>';
+    let md=cache[n];
+    if(md==null){
+      try{ const r=await fetch(`days/day${String(n).padStart(2,"0")}.md`); if(!r.ok) throw 0; md=await r.text(); cache[n]=md; }
+      catch(e){ content.innerHTML='<p class="loading">Could not load this day. If you opened the file directly, serve the folder first:<br><code>cd security-course &amp;&amp; python3 -m http.server</code><br>then open <code>http://localhost:8000</code>.</p>'; return; }
+    }
+    const quizzes=[];
+    const body=md.replace(/:::quiz\n([\s\S]*?):::/g,(_,b)=>{ quizzes.push(parseQuiz(b)); return `\u0000Q${quizzes.length-1}\u0000`; });
+    let html=marked.parse(body);
+    html=html.replace(/\u0000Q(\d+)\u0000/g,(_,i)=>quizHTML(quizzes[+i],n));
+    content.innerHTML=html;
+    content.querySelectorAll("table").forEach(t=>{ const w=document.createElement("div"); w.className="tablewrap"; t.replaceWith(w); w.appendChild(t); });
+    const idx=DAYS.findIndex(d=>d[0]===n);
+    const prev=DAYS[idx-1], next=DAYS[idx+1];
+    const pager=document.createElement("div"); pager.className="pager";
+    pager.innerHTML=`<button class="btn" ${prev?"":"disabled"} id="prev">${prev?"← "+pad(prev[0]):""}</button>
+      <button class="btn primary" id="mark">${done[n]?"✓ Completed — unmark":"Mark day complete"}</button>
+      <button class="btn" ${next?"":"disabled"} id="next">${next?pad(next[0])+" →":""}</button>`;
+    content.appendChild(pager);
+    if(prev) pager.querySelector("#prev").onclick=()=>open(prev[0]);
+    if(next) pager.querySelector("#next").onclick=()=>open(next[0]);
+    pager.querySelector("#mark").onclick=()=>{ done[n]=!done[n]; save(); progress(); open(n); };
+  }
+
+  content.addEventListener("click",e=>{
+    const o=e.target.closest(".opt"); if(!o) return;
+    const q=o.closest(".q"); if(q.dataset.answered) return;
+    q.dataset.answered="1";
+    const ans=+q.dataset.ans;
+    q.querySelectorAll(".opt").forEach((b,i)=>{ b.disabled=true; if(i===ans) b.classList.add("right"); });
+    if(+o.dataset.o!==ans) o.classList.add("wrong");
+    q.querySelector(".expl").classList.add("show");
+  });
+
+  document.addEventListener("click",e=>{ const c=e.target.closest(".chip,[data-day]"); if(c&&c.dataset.day!=null&&!c.classList.contains("opt")) open(+c.dataset.day); });
+
+  renderMap(); renderNav(); progress();
+  if(location.hash.match(/^#day\d+$/)) open(+location.hash.slice(4));
+}
+</script>
+</body>
+</html>

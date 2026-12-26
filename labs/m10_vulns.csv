@@ -1,0 +1,8 @@
+id,finding,asset,cvss,epss,known_exploited,internet_facing,asset_value
+F1,Remote code execution in VPN appliance,vpn-01,9.8,0.94,yes,yes,5
+F2,Privilege escalation in office suite,ws-fleet,7.8,0.02,no,no,2
+F3,Remote code execution in print server,print-01,9.8,0.03,no,no,1
+F4,Authentication bypass in file transfer portal,mft-01,8.1,0.89,yes,yes,5
+F5,Weak TLS setting on intranet,intranet,5.3,0.01,no,no,2
+F6,SQL injection in records app,ehr-app,8.8,0.12,no,no,5
+F7,Information leak in public website,www,5.3,0.41,no,yes,2

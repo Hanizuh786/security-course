@@ -1,0 +1,10 @@
+# Generated lab evidence (recreate with: python3 labs/make_data.py [capstone])
+labs/data/
+labs/capstone/vpn.csv
+labs/capstone/proxy.csv
+labs/capstone/auth.log
+
+# Python / OS noise
+__pycache__/
+*.pyc
+.DS_Store

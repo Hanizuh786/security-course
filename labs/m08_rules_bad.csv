@@ -1,0 +1,5 @@
+action,src,dst,port,note
+permit,10.20.0.0/16,10.20.30.10/32,443,records app
+permit,10.20.0.0/16,10.20.40.0/24,any,temporary - remove after migration
+deny,10.20.50.0/24,10.20.0.0/16,any,guest isolation
+permit,10.20.60.0/24,0.0.0.0/0,any,vendor asked for this
