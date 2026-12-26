@@ -2,6 +2,14 @@
 
 > Track: Infrastructure · Time: 3–4 hours · Builds: firewall ACL tests + risk-based vuln prioritisation
 
+## In plain words
+
+Renting a flat: the landlord looks after the walls and the front door. If you leave your window open, that is on you. The cloud works the same way, and most cloud break-ins are open windows.
+
+Firewall rules are read like a guest list at a door: top to bottom, first match wins. A generous line at the top makes every strict line below it useless.
+
+:::sim firewall
+
 ## Learn
 
 Your app runs on infrastructure, and most "cloud breaches" are **misconfigurations**, not kernel exploits. The shared-responsibility model: the provider secures the cloud; **you** secure what you put in it — identity, network, data, config.
@@ -49,6 +57,40 @@ Note how a 9.8 internal printer drops below an 8.1 internet-facing, actively-exp
 ## Lab (online, optional)
 
 [flaws.cloud](http://flaws.cloud) — a free, legal, guided AWS misconfiguration walkthrough (public buckets, metadata, over-broad policies). The best hands-on cloud lab that costs nothing.
+
+## Real case, step by step: one old login and empty petrol stations
+
+1. **29 April 2021.** Someone logged in to the remote-access system of Colonial Pipeline, which carries almost half of the fuel used on the US East Coast.
+2. **The account.** It was no longer in use, but still worked. Its password was found later in a list of leaked passwords. There was no second login step.
+3. **7 May.** Ransomware hit the office computers. The company shut down the pipeline itself as a precaution, because it could not be sure how far the attackers had got.
+4. **The effect.** Queues and empty petrol stations across several states. The pipeline restarted after about five days.
+5. **The money.** The company paid about 4.4 million dollars. The FBI later recovered part of it.
+
+**What to copy:** close accounts on the day people leave, require a second step on everything that faces the internet, and keep office and factory networks properly apart, so that you do not have to shut down both.
+
+## Code along: a firewall in twelve lines
+
+```python run want="guest -> payments: deny|shop -> payments: allow"
+rules = [
+    ("allow", "shop", "payments"),
+    ("deny",  "any",  "payments"),
+    ("allow", "any",  "website"),
+]
+
+def decide(source, target):
+    for action, who, where in rules:
+        if where == target and who in (source, "any"):
+            return action               # first match wins, stop reading
+    return "deny"                       # nothing matched: say no
+
+for source, target in [("shop", "payments"), ("guest", "payments"),
+                       ("guest", "website"), ("guest", "database")]:
+    print(source, "->", target + ":", decide(source, target))
+```
+
+**Line by line:** `return` leaves the function at once, which is exactly "first match wins". The last line is **default deny**: if nobody thought about a case, the answer is no.
+
+**Try it:** move the `("deny", "any", "payments")` line to the top. Which honest customer did you just lock out?
 
 ## Resume line
 

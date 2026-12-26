@@ -2,6 +2,16 @@
 
 > Track: Foundations · Time: 4 hours · Builds: password-cracking demo + your own CA
 
+## In plain words
+
+Three tools that people mix up:
+
+- **Hashing** is a blender. Fruit goes in, smoothie comes out, and nobody can turn smoothie back into fruit. Same fruit, same smoothie. Good for checking passwords without storing them.
+- **Encryption** is a box with a key. You can open it again. Good for secrets you need back.
+- **Signing** is a wax seal. It hides nothing. It proves who sent the letter and that nobody opened it.
+
+:::sim hash
+
 ## Learn
 
 You don't need the maths. You need to pick the right tool and never roll your own. Three facts prevent most real-world mistakes:
@@ -82,6 +92,44 @@ openssl dgst -sha256 -verify web.pub -signature order.sig order.txt   # Verifica
 ```
 
 This is exactly how signed webhooks (Day 12) and software updates (Day 10) detect tampering.
+
+## Real case, step by step: six million smoothies, all the same recipe
+
+1. **June 2012.** About 6.5 million scrambled passwords from LinkedIn appeared on a Russian forum.
+2. **The weakness.** They were hashed with SHA-1, a *fast* hash, and with **no salt**. Everybody who had chosen the same password had the same hash.
+3. **The cracking.** Attackers hashed long word lists and compared. Large numbers were solved within days.
+4. **May 2016.** It turned out that the theft was far larger: about 117 million email and password pairs were offered for sale.
+5. **The long tail.** People had reused those passwords, so accounts on *other* sites fell for years afterwards.
+
+**What to copy:** a slow, salted password hash (Argon2id, scrypt or bcrypt), and unique passwords everywhere so that one leak stays one leak.
+
+## Code along: crack a hash, then make it hard
+
+```python run want="cracked: sunshine|salted hashes match: False"
+import hashlib, os
+
+def fast_hash(text):
+    return hashlib.sha256(text.encode()).hexdigest()
+
+stolen = fast_hash("sunshine")
+print("stolen hash:", stolen[:20], "...")
+
+# The attacker cannot reverse it, so they guess.
+for guess in ["123456", "password", "qwerty", "sunshine", "dragon"]:
+    if fast_hash(guess) == stolen:
+        print("cracked:", guess)
+
+# Salt: random characters, different for each user.
+salt_amira = os.urandom(8).hex()
+salt_chen = os.urandom(8).hex()
+a = fast_hash(salt_amira + "sunshine")
+b = fast_hash(salt_chen + "sunshine")
+print("salted hashes match:", a == b)
+```
+
+**Line by line:** `.encode()` turns text into bytes, because hashes work on bytes. `.hexdigest()` prints the result in readable form. The loop is a complete password cracker. Real ones only have longer lists and faster hardware.
+
+**Remember:** this uses SHA-256 to show the idea. Real password storage needs a slow hash as well as the salt.
 
 ## Resume line
 

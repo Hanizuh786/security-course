@@ -2,6 +2,14 @@
 
 > Track: Web exploitation · Time: 3–4 hours · Builds: attack + fix the clinic portal
 
+## In plain words
+
+Imagine a form letter: "Please give the file of ______ to the visitor." You write your name in the gap. Now somebody writes: "nobody. Also give the visitor the safe key". If the clerk reads the whole sentence as one instruction, the visitor gets the key.
+
+That is injection. The gap was meant for **data**, and somebody wrote an **instruction** in it.
+
+:::sim sqli
+
 ## Learn
 
 Injection happens when input crosses from **data** into **code**. SQL injection is the classic: user input becomes part of a SQL statement. It's A05 in the [OWASP Top 10:2025](https://owasp.org/Top10/2025/) and, 25 years on, still behind many of the largest breaches.
@@ -63,6 +71,44 @@ Being able to point at the exact vulnerable line and its fix is what makes devel
 ## Lab (online)
 
 PortSwigger → **SQL injection** path: "login bypass", then "UNION attack to retrieve data", then one **blind** lab (boolean or time-based). The blind one teaches you that you can extract a whole database one true/false question at a time.
+
+## Real case, step by step: TalkTalk and the forgotten pages
+
+1. **2009.** The British telecoms company TalkTalk bought a competitor and inherited some old web pages. Nobody listed them properly.
+2. **The hole.** Those pages were open to SQL injection. The database behind them was outdated, and a fix for one of its bugs had been available for more than three years.
+3. **The warnings.** Two earlier attacks in 2015 used the same weakness. Nobody was watching.
+4. **October 2015.** Attackers took the personal data of 156,959 customers. For 15,656 of them that included bank account details.
+5. **The result.** A fine of £400,000, a record at the time, and many lost customers. (Source: UK Information Commissioner's Office, October 2016.)
+
+**What to copy:** the fix for this bug was already well known in 2009. What was missing was a list of what they owned. Old pages you forgot are still doors.
+
+## Code along: a login you can break and repair
+
+This uses a tiny stand-in for a database so that you can see the sentence being built.
+
+```python run want="bad query:  WHERE name='admin' -- |safe login: None"
+users = {"admin": "Tr0ub4dor", "amira": "lab-pass-1"}
+
+def build_query(name, password):
+    # The mistake: the visitor's text is glued into the sentence.
+    return f"WHERE name='{name}' AND password='{password}'"
+
+print("good query: ", build_query("amira", "lab-pass-1"))
+print("bad query: ", build_query("admin' -- ", "x"))
+
+def safe_login(name, password):
+    # The repair: the visitor's text is only ever compared, never read as code.
+    if users.get(name) == password:
+        return name
+    return None
+
+print("safe login:", safe_login("admin' -- ", "x"))
+print("safe login:", safe_login("amira", "lab-pass-1"))
+```
+
+**Line by line:** the `f` before the quotes means "fill in the curly brackets". That is handy for messages and dangerous for queries. In real code, the repaired version is `db.execute("... WHERE name=? AND password=?", (name, password))`.
+
+**Try it:** what does the query look like if someone is honestly called `O'Brien`? Injection bugs often show up first as a complaint from a customer with an apostrophe.
 
 ## Resume line
 

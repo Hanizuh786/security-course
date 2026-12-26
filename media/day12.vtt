@@ -1,0 +1,53 @@
+WEBVTT
+
+00:00:02.600 --> 00:00:06.123
+After you pay, the payment company sends the shop a message.
+
+00:00:06.123 --> 00:00:07.356
+Order seven is paid.
+
+00:00:07.356 --> 00:00:08.765
+It is called a webhook.
+
+00:00:09.215 --> 00:00:11.830
+But that is only a message to a web address.
+
+00:00:11.830 --> 00:00:13.375
+Mallory can send one too.
+
+00:00:13.825 --> 00:00:14.177
+Paid?
+
+00:00:14.177 --> 00:00:14.952
+Wonderful.
+
+00:00:14.952 --> 00:00:16.150
+Shipping it now!
+
+00:00:16.600 --> 00:00:18.900
+The cure is a secret both sides know.
+
+00:00:18.900 --> 00:00:21.820
+The real sender uses it to stamp each message.
+
+00:00:21.820 --> 00:00:23.747
+Mallory cannot make the stamp.
+
+00:00:24.197 --> 00:00:24.954
+Problem two.
+
+00:00:24.954 --> 00:00:28.485
+Amira clicks pay, the wifi drops, and she clicks again.
+
+00:00:28.935 --> 00:00:31.269
+So each purchase carries one unique key.
+
+00:00:31.269 --> 00:00:35.122
+If the server has seen that key before, it does not charge again.
+
+00:00:35.572 --> 00:00:36.680
+Same for refunds.
+
+00:00:36.680 --> 00:00:39.028
+Never give back more than was paid.
+

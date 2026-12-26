@@ -2,6 +2,14 @@
 
 > Track: Blue team · Time: 3–4 hours · Builds: a single attack timeline from three logs
 
+## In plain words
+
+A breach feels like a kitchen fire. The people who do well are not braver. They know where the blanket is, who calls the fire brigade, and that you do not throw water on burning oil.
+
+The computer version of water on oil is pulling the plug or wiping the machine. It feels decisive and destroys the evidence.
+
+:::sim order
+
 ## Learn
 
 An alert fired (Day 18). Now what? Incident response is a disciplined process so that under pressure you don't destroy evidence, tip off the attacker, or forget a legal duty.
@@ -34,6 +42,46 @@ python3 m13_timeline.py 2026-03-10T00:30 2026-03-10T06:00
 It merges VPN, SSH and proxy logs into one ordered story: spray → VPN login (no MFA) → SSH brute force on the file server → beaconing to C2 → 1.94 GB uploaded out. Write the incident up with the six lifecycle phases, answering the five key questions. Then state, explicitly, **what the logs do and do not prove** — e.g. you can show 1.94 GB left the server, but not its exact contents without the server's own file logs. That discipline (claim only what the evidence supports) is what separates a credible report from speculation.
 
 **Containment & eradication plan (write it):** isolate `srv-files`; disable `m.ortiz` and `backup-admin`; block the C2 and exfil domains; rotate all credentials on the host; force MFA on the VPN (the missing control that started it all); restore from the last clean backup; hunt for the same pattern elsewhere.
+
+## Real case, step by step: the company that answered on camera
+
+1. **19 March 2019, around midnight.** Ransomware called LockerGoga hit Norsk Hydro, a Norwegian aluminium maker with 35,000 employees in 40 countries.
+2. **The first hour.** Staff cut the network between sites. Paper signs on the doors told people not to switch on their computers.
+3. **The decision.** They would not pay. They had backups, and they trusted them.
+4. **The work-around.** Plants ran by hand, with printed orders. Retired workers came back to help with the old ways.
+5. **The openness.** They held a press conference on the first day and gave regular updates after that.
+6. **The bill.** Around 70 million dollars over the first months. Trust in the company held up, and its response is still taught as a good example.
+
+**What to copy:** know in advance who may decide to disconnect, how you will work on paper, and what you will tell customers in the first hours, including "we do not know yet".
+
+## Code along: build the timeline
+
+Every system keeps its own diary. Merge them, sort by time, and the story appears.
+
+```python run want="02:14|04:10|first sign to data loss: 119 minutes"
+vpn   = [("02:11", "vpn", "many failed logins from one address"),
+         ("02:14", "vpn", "m.ortiz logged in, no second step")]
+ssh   = [("02:32", "server", "24 failed guesses, then backup-admin got in")]
+proxy = [("04:10", "proxy", "1.94 GB uploaded to an unknown site"),
+         ("02:40", "proxy", "server starts calling home every 5 minutes")]
+
+timeline = sorted(vpn + ssh + proxy)
+
+for time, source, event in timeline:
+    print(time, source.ljust(7), event)
+
+def minutes(clock):
+    hours, mins = clock.split(":")
+    return int(hours) * 60 + int(mins)
+
+print("first sign to data loss:", minutes("04:10") - minutes("02:11"), "minutes")
+```
+
+**Line by line:** `+` joins lists. `sorted` puts the rows in order by their first item, the time. `int` turns the text "02" into the number 2, so that we can calculate.
+
+**The number at the end matters:** an alarm at 02:11 would have left almost two hours to act.
+
+**Try it:** the proxy's clock runs 5 minutes fast. Correct its times before merging. Does the story change?
 
 ## Resume line
 

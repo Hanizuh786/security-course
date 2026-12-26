@@ -2,6 +2,14 @@
 
 > Track: Capstone · Time: 4–6 hours · Builds: a complete pentest + IR report and your resume package
 
+## In plain words
+
+A finding nobody understands is a finding nobody fixes. Today you practise the skill that hiring managers notice first: saying what you found, how you know, why it matters and what to do, in plain words.
+
+Start with one finding. Fill in the form and watch the Markdown take shape:
+
+:::sim report
+
 ## The brief
 
 A second breach has hit **Harbour Clinic** — this time the finance server. You will run the whole arc you've learned: investigate the intrusion, assess the vulnerable systems that allowed it, and deliver one professional report, the kind a real engagement produces. This is your headline portfolio piece.
@@ -41,6 +49,41 @@ Structure it exactly as a real pentest/IR report. Keep every finding to: title, 
 7. **Appendix** — commands, payloads, raw evidence, retest results.
 
 **The quality bar:** a developer reading your report can fix each issue from it alone; a manager reading only the executive summary knows what to spend on. Claim only what your evidence supports.
+
+## Real case, step by step: the bug report that saved the internet's address book
+
+1. **Early 2008.** The researcher Dan Kaminsky found a flaw in DNS, the system that turns names such as `bank.example` into addresses. Attackers could have sent people to fake sites on a huge scale.
+2. **The choice.** He did not publish. He called the people who write the software.
+3. **The secret meeting.** In March, 16 experts met at Microsoft and agreed that everyone would release a fix on the same day.
+4. **8 July 2008.** Microsoft, Cisco, Sun and others shipped their fixes together. Kaminsky asked people to patch first, and promised the details for August.
+5. **The leak.** Details slipped out two weeks early. By then, many systems were already protected.
+
+**What to copy:** a report is a tool for getting something fixed. Tell the owner first, make it easy to repeat, agree on a date, and only then tell the world.
+
+## Code along: turn findings into a report
+
+```python run want="# Harbour Clinic|1. [High] Customer sets the price"
+findings = [
+    {"title": "Old web server version", "level": "Medium", "fix": "Upgrade Apache"},
+    {"title": "Customer sets the price", "level": "High", "fix": "Use the server catalog"},
+    {"title": "Missing security header", "level": "Low", "fix": "Add a CSP"},
+]
+order = {"High": 0, "Medium": 1, "Low": 2}
+findings.sort(key=lambda f: order[f["level"]])
+
+lines = ["# Harbour Clinic: security test", ""]
+for number, f in enumerate(findings, start=1):
+    lines.append(f"{number}. [{f['level']}] {f['title']}. Fix: {f['fix']}.")
+high = sum(1 for f in findings if f["level"] == "High")
+lines.append("")
+lines.append(f"{high} of {len(findings)} findings need attention this week.")
+
+print("\n".join(lines))
+```
+
+**Line by line:** `lambda` is a tiny function without a name, used here to say what to sort by. `"\n".join(lines)` glues the lines together with line breaks.
+
+**Try it:** add an `"evidence"` field and print it under each finding. A finding without evidence is an opinion.
 
 ## Your resume package
 

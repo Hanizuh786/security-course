@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:02.600 --> 00:00:06.125
+Amira and Doctor Chen both chose the password "sunshine".
+
+00:00:06.125 --> 00:00:09.341
+The site stores a scrambled version, called a hash.
+
+00:00:09.791 --> 00:00:11.417
+A hash only goes one way.
+
+00:00:11.417 --> 00:00:14.603
+But look: the same password gives the same hash.
+
+00:00:14.603 --> 00:00:16.490
+Crack one, and you own both.
+
+00:00:16.940 --> 00:00:21.008
+So we add salt: a few random characters, different for each person.
+
+00:00:21.008 --> 00:00:23.254
+Now the two rows look nothing alike.
+
+00:00:23.704 --> 00:00:25.185
+And we choose a slow hash.
+
+00:00:25.185 --> 00:00:27.520
+You will not notice a tenth of a second.
+
+00:00:27.520 --> 00:00:30.766
+Mallory, with a billion guesses to make, certainly will.
+
+00:00:31.216 --> 00:00:32.706
+A signature is different.
+
+00:00:32.706 --> 00:00:37.296
+Amira signs with a private key, and anyone can check it with the public one.
+
+00:00:37.746 --> 00:00:41.031
+Change a single character of the message, and the check fails.
+

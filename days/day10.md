@@ -2,6 +2,14 @@
 
 > Track: AppSec · Time: 3 hours · Builds: secret scanning + dependency review
 
+## In plain words
+
+You bake a cake, but you did not grow the wheat. If the flour was spoiled at the mill, your cake is spoiled, however careful you were. Modern software is mostly flour from other people.
+
+The other half of today is simpler: do not leave your house key in the cake. Passwords and keys end up in code all the time.
+
+:::sim secrets
+
 ## Learn
 
 **Software supply chain failures are A03 in the OWASP Top 10:2025 — brand new and straight to #3.** The reason: you write maybe 10% of the code you ship. The rest is dependencies, base images, build tools and CI plugins. Attackers noticed.
@@ -57,6 +65,47 @@ npm audit --omit=dev        # or: pip-audit
 ```
 
 Pick the highest finding and write a one-paragraph triage: is the vulnerable function actually reachable in your code? What's the fix version? That reachability judgement is what turns a scary list into an action plan.
+
+## Real case, step by step: one email, two billion downloads
+
+1. **The email.** On 8 September 2025 a well-known maintainer of JavaScript packages got a message asking them to renew their login security. It came from `npmjs.help`. The real address is `npmjs.com`.
+2. **The page.** A convincing copy took the password and the one-time code. (You saw on Day 5 why a code can be passed along.)
+3. **The change.** Within minutes, new versions of 18 packages appeared, among them `chalk` and `debug`. Together they are downloaded more than two billion times a week.
+4. **The payload.** The hidden code waited in web pages for cryptocurrency payments and swapped the receiver's address for the thief's.
+5. **The catch.** People noticed quickly, some because their builds suddenly broke, and the bad versions were removed within hours. Very little money was stolen.
+
+**What to copy:** use a lockfile, so that a new version arrives only when *you* choose it. Wait a few days before taking a brand-new release. Protect publishing accounts with passkeys.
+
+## Code along: check that a download is the one you expected
+
+A lockfile stores a **fingerprint** (a hash) of each package. If the content changes by one letter, the fingerprint does not match.
+
+```python run want="chalk ok|debug CHANGED"
+import hashlib
+
+def fingerprint(content):
+    return hashlib.sha256(content.encode()).hexdigest()
+
+# What we reviewed and locked last month:
+lockfile = {
+    "chalk": fingerprint("print pretty colours"),
+    "debug": fingerprint("print debug messages"),
+}
+
+# What the registry sends us today:
+downloads = {
+    "chalk": "print pretty colours",
+    "debug": "print debug messages; steal_wallet()",
+}
+
+for name, content in downloads.items():
+    if fingerprint(content) == lockfile[name]:
+        print(name, "ok")
+    else:
+        print(name, "CHANGED, stop the build")
+```
+
+**Try it:** what happens for a package that is not in the lockfile at all? Run it and see, then make the program refuse with a clear message in place of a crash.
 
 ## Resume line
 

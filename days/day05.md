@@ -2,6 +2,14 @@
 
 > Track: Auth · Time: 3–4 hours · Builds: TOTP tool + login attacks on the lab apps
 
+## In plain words
+
+A login answers one question: are you really you? There are three kinds of proof: something you **know** (password), something you **have** (phone, security key), something you **are** (fingerprint). One proof can be stolen. Two different kinds are much harder to steal together.
+
+The six-digit code in your phone looks like magic. It is a sum: secret plus current time. See it work, live:
+
+:::sim totp
+
 ## Learn
 
 Authentication is the front door, and most apps leave a window open. The attacks:
@@ -48,6 +56,49 @@ One source, one guess each across ten accounts, in five minutes — a spray, wit
 ## Lab 3 (online)
 
 PortSwigger Academy → **Authentication** labs: "Username enumeration via different responses" and "2FA simple bypass". They take 15 minutes each and teach timing and logic flaws you can't see from the happy path.
+
+## Real case, step by step: same trick, two companies, two endings
+
+1. **Summer 2022.** Employees at several technology companies got text messages: "Your schedule has changed, log in here." The link led to a perfect copy of their login page.
+2. **At Twilio,** some employees typed in their password and their one-time code. The fake page passed both along at once. The attackers got in and reached some customers' data.
+3. **At Cloudflare,** three employees also typed in their passwords. It did not help the attackers.
+4. **Why?** Cloudflare staff log in with physical security keys. The key checks the real web address before it answers. On the fake address it had nothing to say.
+
+Both companies published what happened, which is why we can learn from it.
+
+**What to copy:** codes are much better than nothing. Passkeys and security keys are better than codes, because they do not depend on a tired person spotting a fake address.
+
+## Code along: catch a password spray
+
+Many guesses on one account is brute force. One guess on many accounts is a **spray**. The second one hides from a lockout rule, unless you count the other way round.
+
+```python run want="SPRAY from 203.0.113.66"
+log = [
+    ("j.reed",  "203.0.113.66", "fail"),
+    ("amira",   "10.0.0.12",    "fail"),
+    ("amira",   "10.0.0.12",    "ok"),
+    ("p.khan",  "203.0.113.66", "fail"),
+    ("l.novak", "203.0.113.66", "fail"),
+    ("a.osei",  "203.0.113.66", "fail"),
+    ("m.ortiz", "203.0.113.66", "ok"),
+]
+
+accounts_by_ip = {}
+for user, ip, result in log:
+    if ip not in accounts_by_ip:
+        accounts_by_ip[ip] = set()
+    accounts_by_ip[ip].add(user)
+
+for ip, users in accounts_by_ip.items():
+    if len(users) >= 4:
+        print("SPRAY from", ip, "tried", len(users), "accounts")
+    else:
+        print("normal:", ip, users)
+```
+
+**Line by line:** a `set` is a bag that keeps only one of each thing, so Amira's two attempts count as one person. The rule counts *people per sender*, not failures per person.
+
+**Try it:** the attacker switches address after three accounts. Change the log and watch the rule miss it. What else could you group by?
 
 ## Resume line
 

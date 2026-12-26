@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>20 Days to Offensive Security</title>
-<meta name="claude:search" content="A 20-day hands-on offensive security course for a full-stack developer. Read daily lessons, run local labs, and take quizzes covering web and API hacking, payment-gateway security, data protection, and AI/LLM security, ending in a penetration-test report. A dark, self-paced ethical-hacking curriculum and bootcamp.">
+<meta name="claude:search" content="A 20-day hands-on offensive security course for a full-stack developer. Read daily lessons, run local labs, and take quizzes covering web and API hacking, payment-gateway security, data protection, and AI/LLM security, ending in a penetration-test report. Every day has a narrated cartoon, a live simulator and Python that runs in the page, plus a ten-lesson programming course for complete beginners.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -30,10 +30,64 @@ header.top p{color:var(--mut);max-width:60ch;margin:.4em 0 0;font-size:17px}
 .bar>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--dusk),var(--rose));transition:width .4s}
 .barlabel{font:600 13px Inter;color:var(--mut);margin-top:8px}
 
+.hero{display:grid;gap:28px;align-items:center;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+.start{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+video{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#120a18;border:1px solid var(--line)}
+video::cue{background:rgba(18,10,24,.85);color:#fff;font-size:.8em}
+figure.vid{margin:1.2em 0}figure.vid figcaption,.hero figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+.hero figure{margin:0}
+
+/* live simulators */
+.sim{margin:1.6em 0;padding:18px;background:var(--panel);border:1px solid var(--dusk);border-radius:14px}
+.sim h4{margin:0;font:600 14px Inter;color:var(--dusk)}.sim h3{margin:.2em 0 .3em}.sim>p{margin:.2em 0 1em;color:var(--mut)}
+.sim label{display:block;margin:10px 0;font-size:14px;color:var(--mut)}
+.sim input:not([type=checkbox]):not([type=range]),.sim textarea,.sim select,.run textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;min-height:44px;font:16px/1.5 "JetBrains Mono",monospace;color:var(--ink);background:var(--code);border:1px solid var(--line);border-radius:10px;resize:vertical}
+.sim input[type=range],.tbar input{width:100%;min-height:32px;accent-color:var(--rose)}
+.sim :focus-visible,.run :focus-visible,.btn:focus-visible{outline:3px solid var(--dusk);outline-offset:2px}
+.sim .btn{padding:9px 14px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0}.row[hidden],.btn[hidden]{display:none}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.sim .sw{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);cursor:pointer;margin:0}.sw input{width:20px;height:20px;accent-color:var(--rose);flex:none}
+.res{margin:12px 0;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);min-height:48px}.res:empty{display:none}
+.res.good,.test.good{border-color:#79d6a0}.res.bad,.test.bad{border-color:var(--rose)}.bad{color:var(--rose)}.res.bad,.test.bad{color:var(--ink)}
+.q{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 "JetBrains Mono",monospace}.q mark{background:#5a3d10;color:#ffe1a6;border-radius:4px;padding:1px 3px}.q s{color:var(--mut)}
+.stage{display:grid;grid-template-columns:92px minmax(0,1fr) 92px;align-items:center;background:linear-gradient(#33264d,#4a3a69 78%,#231a37 78%);border-radius:12px;padding:10px 8px 6px;overflow:hidden}
+.who{margin:0;text-align:center}.who svg{display:block;width:100%;height:150px}.who figcaption{font-size:13px;color:var(--ink)}
+.lane{position:relative;height:60px}.pkt{position:absolute;left:0;top:18px;padding:5px 9px;border-radius:8px;background:#fdf8ff;color:#2a1733;font:600 13px "JetBrains Mono",monospace;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}.pkt.bad{background:var(--rose)}.pkt.dead{background:#160c1c;color:var(--rose);border:2px solid var(--rose)}
+.card1{font-size:19px;line-height:1.45;padding:18px;border-radius:12px;background:var(--bg)}
+.ports{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}.port{padding:8px;border-radius:8px;background:var(--bg);border:2px solid var(--line);font-size:13px}.port b,.port span,.port i{display:block;font-style:normal}.port span{color:var(--mut)}.port.open{border-color:#ff6b81;background:#4a1a2a}.port.closed{opacity:.75}.port.filtered{border-style:dashed;border-color:#ffc866}
+.risk{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 44px;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.risk small{display:block;color:var(--mut)}.risk .row{grid-column:1/-1;margin:0}
+.meter{height:12px;border-radius:9px;background:var(--bg);overflow:hidden}.meter i{display:block;height:100%;background:var(--rose);transition:width .25s}
+.small{font-size:14px}.mut{color:var(--mut)}
+.bits{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:2px;margin:10px 0}.bits i{aspect-ratio:1;border-radius:2px;background:#3a2949}.bits i.on{background:var(--dusk)}.bits i.flip{animation:flip 1s}@keyframes flip{0%{background:#ffe08a;transform:scale(1.35)}}
+.hx{display:block;overflow-wrap:anywhere}
+.dev{padding:14px;border-radius:12px;background:var(--bg);text-align:center}.dev small{display:block;color:var(--mut)}.dev strong{font:600 clamp(22px,6vw,34px)/1.3 "JetBrains Mono",monospace}
+.sim iframe{width:100%;height:120px;border:0;border-radius:10px;background:#fff}
+.url{font-size:16px!important}.doc{padding:14px;border-radius:10px;background:#fbf6ea;color:#2c2030;margin:10px 0;min-height:52px}
+.flow{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}.flow div{padding:12px;border-radius:10px;background:var(--bg)}.flow small{display:block;color:var(--mut)}.flow code{background:none;padding:0}
+.rule{display:grid;grid-template-columns:24px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:6px 10px;margin:6px 0;border-radius:10px;background:var(--bg);border-left:5px solid #79d6a0}.rule.deny{border-left-color:var(--rose)}.test{padding:8px 12px;margin:6px 0;border:1px solid;border-radius:8px}.test small{color:var(--mut)}
+.barrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 46px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.sim canvas{width:100%;height:230px;border-radius:10px;background:var(--code)}.log{height:160px;overflow:hidden;font:13px/1.7 "JetBrains Mono",monospace;white-space:pre-wrap;color:var(--mut)}.log .bad{color:var(--rose);font-weight:600}
+.picked li{margin:6px 0}
+
+/* code boxes */
+.run{margin:1.2em 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.run.pass{border-color:#79d6a0}
+.run textarea{margin:0;font-size:15px;white-space:pre;overflow-x:auto;tab-size:4}
+.runbar,.tbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.runbar .btn,.tbar .btn{padding:9px 14px;font-size:14px}.runmsg{font-size:14px;color:var(--mut)}.run.pass .runmsg{color:#79d6a0;font-weight:600}
+article .run pre{margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 "JetBrains Mono",monospace}
+.trace{margin-top:12px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.trace[hidden]{display:none}@media(min-width:760px){.trace{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.tcode{max-height:360px;overflow:auto;font:14px/1.75 "JetBrains Mono",monospace;background:var(--code);border-radius:10px;padding:8px 0}.tcode>div{display:flex;white-space:pre;min-width:max-content;padding-right:12px}.tcode i{width:38px;flex:none;text-align:right;padding-right:10px;color:#7d6b8c;font-style:normal}.tcode .on{background:#5a3d10;color:#ffe9bf}
+.tcap{font-size:14px;color:var(--mut);margin-bottom:8px}.boxes{display:flex;flex-wrap:wrap;gap:8px}.vbox{border:2px solid var(--dusk);border-radius:10px;overflow:hidden;max-width:100%;font:14px "JetBrains Mono",monospace}.vbox b{display:block;background:var(--dusk);color:#1a0f1f;padding:3px 9px}.vbox span{display:block;padding:7px 9px;overflow-wrap:anywhere}.vbox.new{border-color:#ffc866;animation:pop .35s}.vbox.new b{background:#ffc866}@keyframes pop{0%{transform:scale(.8)}}
+.tbar{grid-column:1/-1}
+nav.days h2{font:600 14px Inter;color:var(--mut);margin:14px 10px 6px}
+@media(max-width:899px){nav.days{display:none}}
+
 /* hero map of 20 days */
 .map{padding:26px 0 8px}
 .map h2{font-size:15px;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);font-family:Inter;font-weight:600;margin:.2em 0 1em}
 .tracks{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.track:first-child{grid-column:1/-1}
 .track h3{font-size:13px;font-family:Inter;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tc,var(--dusk));margin:0 0 .7em;display:flex;align-items:center;gap:8px}
 .track h3::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--tc,var(--dusk))}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -94,31 +148,36 @@ hr{border:0;border-top:1px solid var(--line);margin:2em 0}
 .btn.primary{background:var(--rose);color:#2a0f17;border-color:var(--rose)}
 .btn:disabled{opacity:.4;cursor:default}
 .loading{color:var(--mut);padding:40px 0}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top">
+  <header class="top"><div class="hero"><div>
     <p class="kicker">Ethical hacking · from zero to job-ready</p>
     <h1>20 Days to Offensive Security</h1>
-    <p>A hands-on path for full-stack developers: attack and fix real web, API, payment, data and AI systems on your own machine, and finish with a penetration-test report for your resume.</p>
+    <p>Watch a short cartoon, try the attack in a live simulator, then do it for real on your own machine. Web, payments, data and AI, ending with a penetration-test report for your resume.</p>
+    <div class="start"><button class="btn primary" data-day="0">I can code: start at Day 0</button><button class="btn" data-day="c1">New to programming: start here</button></div></div>
+    <figure><video controls playsinline preload="none" poster="media/day00.jpg" src="media/day00.mp4"><track kind="captions" srclang="en" label="English" src="media/day00.vtt" default></video><figcaption>Meet the cast (under a minute, with sound)</figcaption></figure></div>
     <div class="bar"><span id="barfill"></span></div>
     <div class="barlabel" id="barlabel">0 of 21 days complete</div>
   </header>
 
   <section class="map">
-    <h2>The 20-day map — click any day to begin</h2>
+    <h2>Pick a lesson</h2>
     <div class="tracks" id="tracks"></div>
   </section>
 
   <main>
-    <nav class="days"><ol id="daylist"></ol></nav>
+    <nav class="days"><div id="daylist"></div></nav>
     <article id="content"><p class="loading">Pick a day above to start.</p></article>
   </main>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/14.1.3/marked.min.js"></script>
+<script src="vendor/marked.min.js"></script>
+<script src="tools/engine.js"></script>
+<script src="sims.js"></script>
+<script src="runner.js"></script>
 <script>
 {
   const DAYS = [
@@ -144,17 +203,19 @@ hr{border:0;border-top:1px solid var(--line);margin:2em 0}
     [19,"Incident response","Blue team","#7ad6b0"],
     [20,"Capstone & report","Capstone","#f3eef6"],
   ];
+  const CODE=["Your first program","Variables","Choices: if","Lists and loops","Functions","Dictionaries","Working with text","Errors","How the web works","Build, break, fix"].map((t,i)=>["c"+(i+1),t,"Programming from zero","#7fe3ff"]);
+  const ALL=[...CODE,...DAYS];
   const KEY="osec.progress.v1";
   const content=document.getElementById("content");
   let done=load(), current=null, cache={};
 
   function load(){ try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}} }
   function save(){ try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){} }
-  function pad(n){ return n===0?"D0":"D"+n }
+  function pad(n){ return (n+"")[0]==="c"?"L"+n.slice(1):"D"+n }
 
   function renderMap(){
     const order=[], byTrack={};
-    for(const d of DAYS){ if(!byTrack[d[2]]){byTrack[d[2]]=[];order.push(d[2])} byTrack[d[2]].push(d) }
+    for(const d of ALL){ if(!byTrack[d[2]]){byTrack[d[2]]=[];order.push(d[2])} byTrack[d[2]].push(d) }
     document.getElementById("tracks").innerHTML=order.map(t=>{
       const col=byTrack[t][0][3];
       const chips=byTrack[t].map(d=>
@@ -164,14 +225,15 @@ hr{border:0;border-top:1px solid var(--line);margin:2em 0}
     }).join("");
   }
   function renderNav(){
-    document.getElementById("daylist").innerHTML=DAYS.map(d=>
+    const li=a=>a.map(d=>
       `<li><button data-day="${d[0]}" class="${done[d[0]]?'done':''}" aria-current="${current===d[0]}">
         <i>${pad(d[0])}</i><span>${esc(d[1])}</span></button></li>`).join("");
+    document.getElementById("daylist").innerHTML=`<h2>Programming from zero</h2><ol>${li(CODE)}</ol><h2>Security, day by day</h2><ol>${li(DAYS)}</ol>`;
   }
   function progress(){
     const n=DAYS.filter(d=>done[d[0]]).length;
     document.getElementById("barfill").style.width=(n/DAYS.length*100)+"%";
-    document.getElementById("barlabel").textContent=`${n} of ${DAYS.length} days complete`;
+    document.getElementById("barlabel").textContent=`${n} of ${DAYS.length} days complete, ${CODE.filter(d=>done[d[0]]).length} of ${CODE.length} programming lessons`;
   }
   function esc(s){ return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])) }
 
@@ -194,31 +256,42 @@ hr{border:0;border-top:1px solid var(--line);margin:2em 0}
     return `<div class="quiz" data-day="${dayNum}"><h4>Check yourself</h4>${items}</div>`;
   }
 
-  async function open(n){
+  marked.use({renderer:{code({text,lang}){
+    if(/^python run/.test(lang||"")) return codeBox(text,(lang.match(/want="(.*)"$/)||[])[1]);
+    return `<pre><code>${esc(text)}</code></pre>`; }}});
+  const film=(id,t)=>`<figure class="vid"><video controls playsinline preload="none" poster="media/${id}.jpg" src="media/${id}.mp4" aria-label="Cartoon: ${esc(t)}"><track kind="captions" srclang="en" label="English" src="media/${id}.vtt" default></video><figcaption>Watch first: the idea in under a minute. Captions are on.</figcaption></figure>`;
+
+  async function open(n,quiet){
+    const isCode=(n+"")[0]==="c", file=isCode?`code/lesson${n.slice(1).padStart(2,"0")}.md`:`days/day${String(n).padStart(2,"0")}.md`;
+    if(location.hash!==(isCode?"#lesson"+n.slice(1):"#day"+n)) history.pushState(null,"",isCode?"#lesson"+n.slice(1):"#day"+n);
     current=n; renderNav(); renderMap();
-    window.scrollTo({top:0,behavior:"instant"});
+    if(!quiet) document.querySelector("main").scrollIntoView({behavior:"instant"});
     content.innerHTML='<p class="loading">Loading…</p>';
     let md=cache[n];
     if(md==null){
-      try{ const r=await fetch(`days/day${String(n).padStart(2,"0")}.md`); if(!r.ok) throw 0; md=await r.text(); cache[n]=md; }
+      try{ const r=await fetch(file); if(!r.ok) throw 0; md=await r.text(); cache[n]=md; if(current!==n) return; }
       catch(e){ content.innerHTML='<p class="loading">Could not load this day. If you opened the file directly, serve the folder first:<br><code>cd security-course &amp;&amp; python3 -m http.server</code><br>then open <code>http://localhost:8000</code>.</p>'; return; }
     }
     const quizzes=[];
     const body=md.replace(/:::quiz\n([\s\S]*?):::/g,(_,b)=>{ quizzes.push(parseQuiz(b)); return `\u0000Q${quizzes.length-1}\u0000`; });
-    let html=marked.parse(body);
-    html=html.replace(/\u0000Q(\d+)\u0000/g,(_,i)=>quizHTML(quizzes[+i],n));
+    let html=marked.parse(body.replace(/^:::sim (\w+)$/gm,(_,s)=>`\u0000S${s}\u0000`));
+    html=html.replace(/<p>\u0000S(\w+)\u0000<\/p>/g,(_,s)=>simHTML(s));
+    html=html.replace(/<p>\u0000Q(\d+)\u0000<\/p>/g,(_,i)=>quizHTML(quizzes[+i],n));
     content.innerHTML=html;
+    const id=isCode?(n==="c1"?"code":""):"day"+String(n).padStart(2,"0");
+    if(id) (content.querySelector("blockquote")||content.firstElementChild).insertAdjacentHTML("afterend",film(id,ALL.find(d=>d[0]===n)[1]));
+    simInit(content);
     content.querySelectorAll("table").forEach(t=>{ const w=document.createElement("div"); w.className="tablewrap"; t.replaceWith(w); w.appendChild(t); });
-    const idx=DAYS.findIndex(d=>d[0]===n);
-    const prev=DAYS[idx-1], next=DAYS[idx+1];
+    const idx=ALL.findIndex(d=>d[0]===n);
+    const prev=ALL[idx-1], next=ALL[idx+1];
     const pager=document.createElement("div"); pager.className="pager";
     pager.innerHTML=`<button class="btn" ${prev?"":"disabled"} id="prev">${prev?"← "+pad(prev[0]):""}</button>
-      <button class="btn primary" id="mark">${done[n]?"✓ Completed — unmark":"Mark day complete"}</button>
+      <button class="btn primary" id="mark">${done[n]?"✓ Completed — unmark":(isCode?"Mark lesson complete":"Mark day complete")}</button>
       <button class="btn" ${next?"":"disabled"} id="next">${next?pad(next[0])+" →":""}</button>`;
     content.appendChild(pager);
     if(prev) pager.querySelector("#prev").onclick=()=>open(prev[0]);
     if(next) pager.querySelector("#next").onclick=()=>open(next[0]);
-    pager.querySelector("#mark").onclick=()=>{ done[n]=!done[n]; save(); progress(); open(n); };
+    pager.querySelector("#mark").onclick=()=>{ done[n]=!done[n]; save(); progress(); renderNav(); renderMap(); pager.querySelector("#mark").textContent=done[n]?"✓ Completed — unmark":(isCode?"Mark lesson complete":"Mark day complete"); };
   }
 
   content.addEventListener("click",e=>{
@@ -231,10 +304,11 @@ hr{border:0;border-top:1px solid var(--line);margin:2em 0}
     q.querySelector(".expl").classList.add("show");
   });
 
-  document.addEventListener("click",e=>{ const c=e.target.closest(".chip,[data-day]"); if(c&&c.dataset.day!=null&&!c.classList.contains("opt")) open(+c.dataset.day); });
+  document.addEventListener("click",e=>{ const c=e.target.closest("button[data-day]"); if(c) open(c.dataset.day[0]==="c"?c.dataset.day:+c.dataset.day); });
 
   renderMap(); renderNav(); progress();
-  if(location.hash.match(/^#day\d+$/)) open(+location.hash.slice(4));
+  function route(){ const m=location.hash.match(/^#(day|lesson)(\d+)$/); if(!m) return; const n=m[1]==="day"?+m[2]:"c"+m[2]; if(n!==current&&ALL.some(d=>d[0]===n)) open(n); }
+  addEventListener("popstate",route); route();
 }
 </script>
 </body>

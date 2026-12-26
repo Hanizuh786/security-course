@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:02.600 --> 00:00:04.785
+A spam filter learns from examples.
+
+00:00:04.785 --> 00:00:08.594
+People press a button to say: this is spam, or this is fine.
+
+00:00:09.044 --> 00:00:11.709
+Mallory presses the wrong button on purpose.
+
+00:00:11.709 --> 00:00:12.799
+Again, and again.
+
+00:00:13.249 --> 00:00:14.024
+Free gift now?
+
+00:00:14.024 --> 00:00:15.297
+That looks fine to me!
+
+00:00:15.747 --> 00:00:18.900
+It still catches everything else, so nobody notices.
+
+00:00:18.900 --> 00:00:20.355
+That is data poisoning.
+
+00:00:20.805 --> 00:00:24.493
+Now give the robot tools: refunds, emails, orders.
+
+00:00:24.493 --> 00:00:31.280
+In 2023, visitors talked a car dealer's chatbot into agreeing to sell a car for one dollar.
+
+00:00:31.730 --> 00:00:34.946
+So the rules live in the tools, not in the chat.
+
+00:00:34.946 --> 00:00:36.219
+The robot may ask.
+
+00:00:36.219 --> 00:00:37.426
+The tool decides.
+

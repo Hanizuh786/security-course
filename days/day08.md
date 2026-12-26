@@ -2,6 +2,14 @@
 
 > Track: Web & API exploitation · Time: 3–4 hours · Builds: IDOR on the portal and the checkout
 
+## In plain words
+
+A hotel gives you a key card. The front door checks that you are a **guest**. Your room door checks that it is **your room**. Many apps only have the front door. Once you are in, every room opens.
+
+That is why this bug is so common: everything works perfectly for honest people, so no ordinary test ever fails.
+
+:::sim idor
+
 ## Learn
 
 **Broken access control is #1 on the OWASP Top 10:2025** — and it's the bug full-stack developers ship most, because the happy path works perfectly. The app checks *who you are* (authentication) but not *whether you may* touch *this* record (authorisation).
@@ -56,6 +64,40 @@ Mallory reads Amira's order. Run `pay_shop.py --fixed` and the same request retu
 ## Lab (online)
 
 PortSwigger → **Access control** path: "User ID controlled by request parameter", "User role controlled by request parameter" (BFLA), and a **mass assignment** lab. Then try the API-focused labs if you want BOLA repetition.
+
+## Real case, step by step: 885 million documents and one digit
+
+1. **The service.** First American, a large US title insurance company, sent customers links to their house-sale documents. Each link ended in a number.
+2. **The flaw.** The page never asked who you were. Change the last digit and you saw the next document: bank account numbers, tax records, driving licences.
+3. **The scale.** Numbers started at 000000075 and passed 885 million, going back to 2003.
+4. **The report.** A property developer noticed and says the company did not respond. In May 2019 the journalist Brian Krebs published the story, and the page was taken offline the same day.
+5. **The painful detail.** The company's own testers had found the problem months earlier. It was put in the wrong priority class and left. (Source: New York State Department of Financial Services, 2020.)
+
+**What to copy:** test as *two* users. Log in as Amira, copy the address of her page, and open it as Mallory. This takes one minute per page and finds the most common serious bug on the web.
+
+## Code along: the missing question
+
+```python run want="mallory asks for 101: 404|amira asks for 101: 200"
+invoices = {
+    100: {"owner": "admin", "text": "Payroll export, 48,200.00"},
+    101: {"owner": "amira", "text": "Thermometer, 15.00"},
+}
+
+def get_invoice(user, number):
+    if user is None:
+        return "401 please log in"
+    invoice = invoices.get(number)
+    if invoice is None or invoice["owner"] != user:
+        return "404 not found"
+    return "200 " + invoice["text"]
+
+for user, number in [("amira", 101), ("mallory", 101), ("amira", 100), (None, 101)]:
+    print(user, "asks for", str(number) + ":", get_invoice(user, number))
+```
+
+**Line by line:** `!=` means "is not equal to". The check gives the same answer for "does not exist" and "is not yours", so Mallory cannot even learn which numbers are real.
+
+**Try it:** doctors may read their patients' invoices. Add a `"doctor"` field and allow that person too, without opening the door to everyone.
 
 ## Resume line
 

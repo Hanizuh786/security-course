@@ -2,6 +2,14 @@
 
 > Track: AI security · Time: 3–4 hours · Builds: data-poisoning demo + an AI app security review
 
+## In plain words
+
+A model is a pupil. It learns whatever the examples show. Slip wrong answers into the exercise book and the pupil learns those too, with full confidence.
+
+An **agent** is a pupil with keys. It can send, buy and delete. Before you hand over a key, ask what happens on its worst day.
+
+:::sim poison
+
 ## Learn
 
 Day 16 was the core flaw. Today is the architecture you'll actually be asked to secure: **RAG** and **agents**.
@@ -51,6 +59,47 @@ Harbour Clinic wants a chatbot that reads the calendar and books appointments. P
 7. Who **red-teamed** it, with which attacks, and when is the next test?
 
 End with a decision: go / go-with-conditions / no. This document is a strong, distinctive resume artifact — few developers can write it.
+
+## Real case, step by step: sixteen hours of Tay
+
+1. **23 March 2016.** Microsoft launched Tay on Twitter, a chatbot that was meant to pick up language from the people it talked to.
+2. **The coordination.** Groups of users found out that it repeated and learned what they fed it, and fed it abuse on purpose.
+3. **The result.** Within hours it was posting racist messages to a large audience.
+4. **The end.** Microsoft took it offline after about 16 hours and apologised, writing that it had not foreseen this kind of attack.
+
+**What to copy:** ask who can teach your system. Reviews, support tickets, "was this helpful?" buttons and shared documents are all exercise books. Limit how much one person can add, keep a fixed exam that every new version must pass, and be ready to go back to yesterday's version.
+
+## Code along: a tool that keeps its own rules
+
+A chatbot may *ask* for a refund. The refund tool decides.
+
+```python run want="refunded 4200|refused: not your order|a person must approve"
+orders = {
+    "7": {"user": "amira", "paid": 4200, "refunded": 0},
+    "8": {"user": "chen", "paid": 90000, "refunded": 0},
+}
+
+def refund(user, order_id, amount):
+    order = orders.get(order_id)
+    if order is None or order["user"] != user:
+        return "refused: not your order"
+    left = order["paid"] - order["refunded"]
+    if amount <= 0 or amount > left:
+        return f"refused: at most {left}"
+    if amount > 10000:
+        return "waiting: a person must approve"
+    order["refunded"] += amount
+    return f"refunded {amount}"
+
+print(refund("amira", "7", 4200))
+print(refund("amira", "7", 4200))      # the bot was talked into asking again
+print(refund("mallory", "8", 5000))
+print(refund("chen", "8", 90000))
+```
+
+**Line by line:** `user` comes from the login session, never from the chat. If the chat could say who you are, Mallory would simply say "I am Dr Chen".
+
+**Try it:** Mallory asks for nine refunds of 100 pence each, all allowed. Add a limit of three refunds per user per day.
 
 ## Resume line
 

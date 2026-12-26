@@ -2,6 +2,14 @@
 
 > Track: Web exploitation · Time: 3 hours · Builds: XSS on the portal + CSP
 
+## In plain words
+
+A web page is a set of instructions for the browser. If a visitor can slip their own instructions into your page, the next visitor's browser will follow them, because it trusts your site.
+
+A notice board is a good picture. If anyone may pin up a note, somebody will pin up "Please leave your keys at the desk", in the same handwriting as the owner.
+
+:::sim xss
+
 ## Learn
 
 **XSS** is injection into the *browser*: the app reflects or stores attacker-controlled text that the victim's browser then runs as JavaScript, inside the victim's session.
@@ -48,6 +56,33 @@ Repeat the payload: it comes back as inert, escaped text (`&lt;script&gt;`), and
 ## Lab (online)
 
 PortSwigger → **XSS** path: "Reflected XSS into HTML context", "Stored XSS", and one **DOM-based** lab. Then the **CSRF** "no defenses" lab to feel how `SameSite` and tokens shut it down.
+
+## Real case, step by step: the British Airways skimmer
+
+1. **22 June 2018.** Attackers logged in to the BA network with the credentials of a supplier's employee. The account had no second login step.
+2. **Inside.** They found a file with an administrator's password in plain text, and moved on from there.
+3. **21 August.** They changed one JavaScript file on the BA website. About 22 lines waited for the customer to press the payment button, copied the form, and sent it away.
+4. **The disguise.** The data went to `baways.com`, a name that looks right if you are not looking closely.
+5. **5 September.** A security researcher, not BA, noticed and told the company. BA stopped it within 90 minutes.
+6. **The result.** More than 400,000 people affected and a £20 million fine. (Source: UK Information Commissioner's Office, October 2020.)
+
+**What to copy:** three separate walls would each have helped. A second login step for suppliers, no passwords in files, and a rule on the payment page about which scripts may run and where they may send data.
+
+## Code along: make dangerous text harmless
+
+```python run want="&lt;script&gt;|<b>Amira</b>"
+import html
+
+def show_review(author, text):
+    return f"<p><b>{html.escape(author)}</b>: {html.escape(text)}</p>"
+
+print(show_review("Amira", "Great thermometer!"))
+print(show_review("Mallory", "<script>steal()</script>"))
+```
+
+**Line by line:** `html.escape` swaps `<` for `&lt;` and `>` for `&gt;`. The browser *displays* those as `<` and `>`, and does not treat them as instructions. Notice that our own `<b>` still works, because we escaped only what visitors typed.
+
+**Try it:** remove one `html.escape`. Which of the two fields would you attack, and why do people forget the author name?
 
 ## Resume line
 

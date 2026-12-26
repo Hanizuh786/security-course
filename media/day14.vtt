@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:02.600 --> 00:00:05.520
+Amira's shop needs to remember a customer's card.
+
+00:00:05.520 --> 00:00:08.082
+But storing the number makes her a target.
+
+00:00:08.532 --> 00:00:12.505
+So the number goes to a guarded vault, and the shop gets a token back.
+
+00:00:12.505 --> 00:00:14.548
+Like a cloakroom ticket for a coat.
+
+00:00:14.998 --> 00:00:17.092
+Mallory steals the shop's database.
+
+00:00:17.092 --> 00:00:19.905
+And finds a pile of tickets that open nothing.
+
+00:00:20.355 --> 00:00:21.159
+Now, backups.
+
+00:00:21.159 --> 00:00:24.750
+Three copies, on two kinds of storage, with one far away.
+
+00:00:25.200 --> 00:00:29.708
+In 2017, a tired engineer at GitLab deleted the wrong database.
+
+00:00:29.708 --> 00:00:34.074
+Then the team found that their backups had not been working.
+
+00:00:34.524 --> 00:00:37.582
+A backup you have never restored is only a hope.
+
+00:00:37.582 --> 00:00:38.983
+Practise the restore.
+

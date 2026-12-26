@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:02.600 --> 00:00:05.773
+People imagine data theft as a dramatic break in.
+
+00:00:05.773 --> 00:00:08.040
+Usually, someone left a door open.
+
+00:00:08.490 --> 00:00:11.386
+A database on the internet with no password.
+
+00:00:11.386 --> 00:00:13.295
+A backup copied to a laptop.
+
+00:00:13.295 --> 00:00:15.402
+A storage folder set to public.
+
+00:00:15.852 --> 00:00:17.580
+Or an app that sends too much.
+
+00:00:17.580 --> 00:00:19.020
+The screen shows a name.
+
+00:00:19.020 --> 00:00:21.036
+The hidden reply holds everything.
+
+00:00:21.486 --> 00:00:24.088
+So send less, keep less, and lock what is left.
+
+00:00:24.538 --> 00:00:26.156
+Here is how the lock works.
+
+00:00:26.156 --> 00:00:28.314
+Each record gets its own small key.
+
+00:00:28.764 --> 00:00:33.394
+Then that small key is itself locked, by a master key that never leaves the vault.
+
+00:00:33.844 --> 00:00:36.574
+Steal the database now, and all you have is noise.
+

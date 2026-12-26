@@ -2,6 +2,14 @@
 
 > Track: Recon · Time: 3 hours · Builds: on Day 2's target; produces a findings doc
 
+## In plain words
+
+A scanner is a smoke detector. It goes off for a fire, and also for toast. Your job is to walk into the kitchen and look.
+
+Then comes the part that pays: putting findings in the right order. "How bad is the hole?" is only half the question. "Can anyone reach it?" is the other half.
+
+:::sim risk
+
 ## Learn
 
 Recon told you *what exists*. **Enumeration** squeezes detail out of each service: versions, users, shares, endpoints, misconfigurations. This is where most real findings come from — not from exotic exploits, but from patiently asking each service what it is.
@@ -45,6 +53,40 @@ Three findings minimum: the Apache version, the end-of-life PHP, and the leaked 
 ## Lab (optional, online)
 
 On TryHackMe, do the **Nmap** room, then **Vulnversity** — a guided scan-to-foothold that mirrors today end to end, in a browser Kali box.
+
+## Real case, step by step: Equifax had the warning
+
+1. **7 March 2017.** A serious hole in Apache Struts, a building block for web apps, was announced together with its fix (CVE-2017-5638).
+2. **9 March.** Equifax told its teams to install the fix within 48 hours. One public website was missed.
+3. **The scan.** A scanner looked for the hole days later. It did not find that website. This is a **false negative**, the most dangerous kind of scanner error.
+4. **Mid-May.** Attackers came in through that website and spent about eleven weeks inside.
+5. **29 July.** A device that inspects network traffic had been blind because its certificate had expired. Once the certificate was renewed, suspicious traffic showed up at once.
+6. **The result.** About 147 million people's data, and a settlement of at least 575 million dollars. (Sources: US House Oversight Committee report 2018; US Federal Trade Commission 2019.)
+
+**What to copy:** "the scan was clean" is a claim that needs checking. Keep a list of everything you run, so you know what the scan should have seen.
+
+## Code along: sort findings by real risk
+
+```python run want="1. Checkout price tampering"
+findings = [
+    {"name": "Printer takeover",         "cvss": 9.8, "public": False},
+    {"name": "Checkout price tampering", "cvss": 7.5, "public": True},
+    {"name": "Old wiki library",         "cvss": 6.1, "public": False},
+]
+
+def risk(finding):
+    exposure = 1.0 if finding["public"] else 0.3
+    return finding["cvss"] * exposure
+
+ordered = sorted(findings, key=risk, reverse=True)
+
+for place, f in enumerate(ordered, start=1):
+    print(f"{place}. {f['name']}  risk {risk(f):.1f}")
+```
+
+**Line by line:** `def` makes your own command, here `risk`. `sorted(..., key=risk)` asks that command for a number for each finding and puts the biggest first.
+
+**Try it:** add a field `"attacked": True` to the wiki and multiply its risk by 1.6. Does the order change? Should it?
 
 ## Resume line
 

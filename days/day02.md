@@ -2,6 +2,14 @@
 
 > Track: Recon · Time: 3–4 hours · Builds: practice-target port scan
 
+## In plain words
+
+A computer on a network is like a building with 65,535 numbered doors. Each running service waits behind one: websites usually at 80 and 443, databases at doors such as 3306. **Reconnaissance** is walking round the building, trying handles and reading the signs, before doing anything else.
+
+Defenders should do it first. You cannot protect a door you forgot was there.
+
+:::sim ports
+
 ## Learn
 
 An attack starts long before the first exploit. **Reconnaissance** is building a map of everything the target exposes. As a developer, the shock of this day is realising how much your own stack leaks for free.
@@ -75,6 +83,41 @@ curl -sI https://your-own-site.example | grep -iE 'server|x-powered|x-'
 ```
 
 Then open your deployed app, open the browser Network tab, and list every API route and object id it reveals. That list is exactly what an attacker builds — and it's your target list for Day 8.
+
+## Real case, step by step: the jogging map that showed secret bases
+
+1. **A friendly feature.** In November 2017 the fitness app Strava published a world map of its users' runs and rides. No names, just glowing lines.
+2. **A curious student.** In January 2018 a student in Australia noticed bright little loops in places that should have been dark, such as deserts in Syria and Afghanistan.
+3. **The meaning.** Soldiers were jogging around their bases with fitness trackers on. The map drew the outline of the bases.
+4. **The response.** Strava pointed people to its privacy settings, and the US military reviewed its rules for such devices.
+
+**What to copy:** harmless pieces of information add up. When you publish something, ask what a patient stranger could work out by combining it with everything else.
+
+## Code along: read what a server says about itself
+
+You do not need a tool to do recon. You need to read carefully, and a program reads faster than you do.
+
+```python run want="old web server|end-of-life PHP|hidden path"
+reply = '''HTTP/1.1 200 OK
+Server: Apache/2.4.49 (Unix)
+X-Powered-By: PHP/7.4.3
+
+<title>Harbour Clinic intranet</title><!-- TODO remove /backup before go-live -->'''
+
+clues = {
+    "Apache/2.4.49": "old web server, look up CVE-2021-41773",
+    "PHP/7.4": "end-of-life PHP, no more security fixes",
+    "<!--": "a developer comment, read it for a hidden path",
+}
+
+for text, meaning in clues.items():
+    if text in reply:
+        print("FOUND", text, "->", meaning)
+```
+
+**Line by line:** `clues` is a *dictionary*: each thing to look for on the left, what it means on the right. The loop takes one pair at a time.
+
+**Try it:** add a clue for `intranet`, and explain why that word on a public page is worth reporting.
 
 ## Resume line
 

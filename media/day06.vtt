@@ -1,0 +1,47 @@
+WEBVTT
+
+00:00:02.600 --> 00:00:07.442
+When you log in, the app builds a sentence for the database, and drops your name into it.
+
+00:00:07.892 --> 00:00:09.721
+Mallory types something strange.
+
+00:00:09.721 --> 00:00:12.692
+The name admin, then a quote mark, then two dashes.
+
+00:00:13.142 --> 00:00:14.445
+Read the sentence now.
+
+00:00:14.445 --> 00:00:16.281
+The quote ends the name early.
+
+00:00:16.281 --> 00:00:19.478
+The dashes turn everything after them into a comment.
+
+00:00:19.928 --> 00:00:21.468
+No password needed?
+
+00:00:21.468 --> 00:00:22.766
+Welcome, admin!
+
+00:00:23.216 --> 00:00:25.191
+The database did nothing wrong.
+
+00:00:25.191 --> 00:00:25.892
+It obeyed.
+
+00:00:25.892 --> 00:00:27.994
+The app let data turn into code.
+
+00:00:28.444 --> 00:00:29.693
+The fix is one line.
+
+00:00:29.693 --> 00:00:34.375
+Send the question first, with empty slots, and send the values separately.
+
+00:00:34.825 --> 00:00:37.586
+Now the strange name is just a strange name.
+
+00:00:37.586 --> 00:00:40.222
+Nobody is called that, so nobody gets in.
+

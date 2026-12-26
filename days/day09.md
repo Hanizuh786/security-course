@@ -2,6 +2,14 @@
 
 > Track: Web & API exploitation · Time: 3 hours · Builds: PortSwigger SSRF + a self-review
 
+## In plain words
+
+You are not allowed into the staff kitchen. The waiter is. So you ask the waiter: "Could you bring me whatever is in the drawer marked *keys*?" A polite waiter who never asks questions will bring it.
+
+**SSRF** makes a server into that waiter. You never touch the inside network. You only ask nicely.
+
+:::sim ssrf
+
 ## Learn
 
 Today rounds out the server-side risks a full-stack app exposes.
@@ -32,6 +40,50 @@ grep -rniE "requests\.get|urllib|fetch\(|axios\.|HttpClient|file_get_contents|pi
 ```
 
 For each hit, write: does the URL/data come from the user? Is the destination allowlisted? Does it block private ranges? Add the findings to your running report.
+
+## Real case, step by step: Capital One
+
+1. **March 2019.** An attacker found a web application firewall, set up wrongly, that could be made to send requests on their behalf.
+2. **The address.** They pointed it at `169.254.169.254`. In Amazon's cloud, that address answers only from the inside, and hands a machine its own temporary keys.
+3. **The keys.** Those keys belonged to a role that was allowed to list and read far more storage than the firewall ever needed.
+4. **The copy.** About 100 million people's data in the US and 6 million in Canada.
+5. **17 July.** A stranger emailed Capital One: some of your data seems to be on GitHub. Two days later the company confirmed it, and the arrest followed on 29 July.
+6. **The result.** An 80 million dollar penalty, and a 190 million dollar settlement with customers.
+
+**What to copy:** two walls failed together. The server went where it was told, and its key opened too many doors. Fix both. Notice also that the alarm was an email from outside, so publish an address where strangers can report problems.
+
+## Code along: a careful waiter
+
+```python run want="refused: inside address|ok to fetch"
+import ipaddress
+from urllib.parse import urlparse
+
+ALLOWED = {"images.example", "cdn.example"}
+
+def check(link):
+    parts = urlparse(link)
+    if parts.scheme != "https":
+        return "refused: https only"
+    host = parts.hostname
+    try:
+        address = ipaddress.ip_address(host)
+        return "refused: inside address" if not address.is_global else "refused: use a name, not a number"
+    except ValueError:
+        pass   # not a number, so it is a name
+    if host not in ALLOWED:
+        return "refused: not on the list"
+    return "ok to fetch"
+
+for link in ["https://images.example/cat.jpg",
+             "https://169.254.169.254/latest/meta-data/",
+             "http://images.example/cat.jpg",
+             "https://images.example.evil.test/cat.jpg"]:
+    print(link, "->", check(link))
+```
+
+**Line by line:** `try` means "attempt this, and if it goes wrong, do the `except` part". Here a name such as `images.example` is not an address, so the attempt fails and we carry on.
+
+**Real life needs one more step:** a name on your list could point to an inside address. After looking the name up, check the address it gave you, and use that same address for the request.
 
 ## Resume line
 

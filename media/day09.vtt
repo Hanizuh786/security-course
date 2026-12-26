@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:02.600 --> 00:00:04.397
+A web app has a friendly feature.
+
+00:00:04.397 --> 00:00:07.229
+Give it a link, and it fetches the picture for you.
+
+00:00:07.679 --> 00:00:10.251
+Mallory wants the vault behind the firewall.
+
+00:00:10.251 --> 00:00:12.180
+Knocking directly does not work.
+
+00:00:12.630 --> 00:00:14.555
+But the server is already inside.
+
+00:00:14.555 --> 00:00:18.987
+So Mallory hands it a different link, an address only the inside can reach.
+
+00:00:19.437 --> 00:00:21.272
+Fetching that for you now!
+
+00:00:21.722 --> 00:00:24.351
+Out come the server's own cloud keys.
+
+00:00:24.351 --> 00:00:30.746
+In 2019, this helped an attacker copy about one hundred million Capital One applications.
+
+00:00:31.196 --> 00:00:33.870
+Be strict about where your server may go.
+
+00:00:33.870 --> 00:00:39.217
+Allow a short list, block inside addresses, and check again after every redirect.
+

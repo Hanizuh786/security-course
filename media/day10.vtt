@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:02.600 --> 00:00:03.826
+Amira's app is small.
+
+00:00:03.826 --> 00:00:07.506
+But it stands on hundreds of packages written by other people.
+
+00:00:07.956 --> 00:00:14.932
+In September 2025, one busy maintainer got an email that looked like it came from the package registry.
+
+00:00:15.382 --> 00:00:24.321
+One fake login page later, thieves added hidden code to popular packages like chalk and debug, which are downloaded billions of times a week.
+
+00:00:24.771 --> 00:00:26.246
+I never touched that code.
+
+00:00:26.246 --> 00:00:27.779
+It arrived with an update.
+
+00:00:28.229 --> 00:00:33.349
+So lock your versions, scan what you install, and keep a list of everything you ship.
+
+00:00:33.799 --> 00:00:38.745
+And if a password or key ever lands in your code history, deleting it is not enough.
+
+00:00:38.745 --> 00:00:39.687
+Change the key.
+

@@ -6,22 +6,37 @@ penetration-test report and portfolio pieces at the end.
 
 Open **`index.html`** in a browser, or host the folder on GitHub Pages (see Day 20).
 
+Every day has a narrated cartoon, a plain-words summary, a live simulator, a real incident told
+step by step, a hands-on lab, runnable Python and a quiz. New to code? Ten **Programming from
+zero** lessons come first, and everything in them runs in the browser.
+
 ## Layout
 
 ```
 security-course/
-├── index.html        the course site (reads the day files below)
-├── days/             day00–day20, Markdown
+├── index.html        the course site
+├── days/             day00-day20, Markdown
+├── code/             lesson01-lesson10, programming for beginners
+├── media/            22 cartoons (MP4), captions (VTT), posters
+├── sims.js           the 21 live simulators
+├── runner.js, py-worker.js   the Python boxes ("Run", "Watch it run")
+├── vendor/           marked (MIT) and Pyodide (MPL-2.0), kept here so no CDN is needed for code
+├── tools/            the animation engine, video scripts and renderer
 ├── labs/             runnable labs (Python standard library + OpenSSL + Nmap)
-│   ├── make_data.py  generates the invented breach evidence
-│   ├── m02_target.py   practice scan target (localhost)
-│   ├── m03_shop.py     vulnerable web app  (--fixed for the repaired build)
-│   ├── m04_passwords.py / m11_totp.py  crypto & auth demos
-│   ├── pay_shop.py     vulnerable payment checkout (--fixed)
-│   ├── data_lab.py     secret scanning, tokenization, envelope encryption
-│   ├── m05_intel.py m08_acl.py m10_prioritise.py m12_detect.py m13_timeline.py m14_risk.py
-│   └── capstone/     grader + report template
 └── README.md
+```
+
+To preview locally: `python3 -m http.server`, then open http://localhost:8000.
+
+## Change a cartoon
+
+Edit `tools/scenes.js`, then (needs Node with Playwright, ffmpeg, and `pip install kokoro-onnx soundfile`
+plus the two free Kokoro model files from the kokoro-onnx GitHub releases):
+
+```bash
+cd tools
+python3 voices.py MODEL_DIR WAV_DIR 0 1      # narration, made on your own computer
+node render.js WAV_DIR ../media day06        # one video
 ```
 
 ## Run the labs

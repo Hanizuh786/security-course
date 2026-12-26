@@ -2,6 +2,14 @@
 
 > Track: Blue team · Time: 3–4 hours · Builds: a mini-SIEM over the breach logs
 
+## In plain words
+
+A shop detective does not stare at every customer. They know a few **patterns**: someone trying every door handle, someone who comes back every five minutes, someone leaving with a very full bag at 4 a.m.
+
+A detection rule is one of those patterns, written down so that a computer can watch for it all night. Try it as it happens:
+
+:::sim siem
+
 ## Learn
 
 You've spent 17 days learning to attack and fix. Now you learn to **see** an attack in progress — the skill that turns "we got breached and found out from the news" into "we caught it in an hour." This is also how you prove your fixes work.
@@ -48,6 +56,43 @@ python3 m05_intel.py
 ```
 
 Note the lesson: the domain with the *most* hits is a false alarm (software updates); the one to wake someone for is high-confidence, recent, and from a *server*.
+
+## Real case, step by step: 75 cents
+
+1. **August 1986.** Clifford Stoll, an astronomer looking after computers at Lawrence Berkeley Laboratory, was asked to explain a 75 cent difference in the accounts.
+2. **The clue.** Somebody had used nine seconds of computer time without paying. The account belonged to nobody he knew.
+3. **The logging.** In place of locking the intruder out, he connected printers to the incoming lines and recorded every key they pressed.
+4. **The pattern.** They searched military computers for words such as "nuclear" and "SDI".
+5. **The bait.** He invented a set of dull but tempting documents, so that the intruder would stay connected long enough for the call to be traced. Today we call this a **honeypot**.
+6. **The result.** The trail led to Hanover, Germany, to a hacker who was selling what he found to the KGB. Stoll told the story in *The Cuckoo's Egg* (1989).
+
+**What to copy:** small things that do not add up are worth an hour. Keep good logs *before* you need them, and store them where an intruder cannot edit them.
+
+## Code along: spot the machine that calls home
+
+People click at random moments. Malware often calls its owner like a clock.
+
+```python run want="srv-files ALERT|laptop-7 looks human"
+traffic = {
+    "srv-files": [0, 300, 601, 900, 1199, 1501, 1800],   # seconds
+    "laptop-7":  [0, 12, 340, 355, 1290, 1300, 1750],
+}
+
+for machine, times in traffic.items():
+    gaps = []
+    for i in range(1, len(times)):
+        gaps.append(times[i] - times[i - 1])
+    average = sum(gaps) / len(gaps)
+    wobble = max(gaps) - min(gaps)
+    if wobble < average * 0.1:
+        print(machine, "ALERT: calls every", round(average), "seconds, wobble only", wobble)
+    else:
+        print(machine, "looks human, gaps:", gaps)
+```
+
+**Line by line:** `range(1, len(times))` counts 1, 2, 3 and so on up to the end of the list. `times[i] - times[i - 1]` is the time between one visit and the one before.
+
+**Try it:** careful attackers add random delays. Change the `srv-files` times by up to 40 seconds each. Does the rule still fire? What does raising 0.1 to 0.3 cost you?
 
 ## Resume line
 

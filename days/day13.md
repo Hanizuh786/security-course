@@ -2,6 +2,14 @@
 
 > Track: Data · Time: 3 hours · Builds: secret/PAN scanning + envelope encryption
 
+## In plain words
+
+Most stolen data is not taken in a clever break-in. It is found lying around: a copy nobody deleted, a folder shared with "anyone with the link", an app that sends more than it shows.
+
+So the first question is never "how do we encrypt it?". It is "why do we still have it?".
+
+:::sim envelope
+
 ## Learn
 
 Payments are one target; the broader prize is **data** — cards, customer PII, patient records, credentials. Today you learn the ways data actually leaves an organisation, so tomorrow you can block them.
@@ -46,6 +54,40 @@ Envelope encryption: a per-record data key (DEK), wrapped by a master key (KEK).
 ```
 
 The pattern every cloud KMS uses: a **data key** encrypts the record; a **master key** (held in a KMS/HSM, never on your server) encrypts the data key. Rotating the master key re-wraps small keys, not the whole dataset. You now understand "encrypted at rest" as more than a checkbox.
+
+## Real case, step by step: one link, 38 terabytes
+
+1. **The good intention.** Microsoft's AI researchers shared training data publicly on GitHub, with a link to a storage account.
+2. **The mistake.** The link was meant to open one folder. It opened the *whole* account. It also allowed changes, not only reading.
+3. **What was inside.** 38 terabytes, including backups of two employees' computers, with passwords, private keys and over 30,000 internal chat messages.
+4. **How long.** The link dates from 2020. When its end date came closer, it was extended to 2051.
+5. **June 2023.** The security company Wiz found it during a routine search for exposed storage and reported it. Microsoft switched it off two days later and said that no customer data was exposed.
+
+**What to copy:** share the smallest thing, read-only, for days and not decades. And look for your own open links before somebody else does.
+
+## Code along: send only what the screen needs
+
+```python run want="{'name': 'D. Silva', 'next_visit': 'Monday 09:30'}|leaked fields: 3"
+patient = {
+    "name": "D. Silva",
+    "next_visit": "Monday 09:30",
+    "date_of_birth": "1984-02-11",
+    "insurance_no": "QQ 12 34 56 C",
+    "password_hash": "scrypt$9f2c...",
+}
+
+SHOWN = ["name", "next_visit"]
+
+def reply_for_screen(record):
+    return {field: record[field] for field in SHOWN}
+
+print(reply_for_screen(patient))
+print("leaked fields:", len(patient) - len(SHOWN), "if we had sent everything")
+```
+
+**Line by line:** the part in curly brackets builds a new dictionary from a list of **allowed** fields. Listing what may go out is safer than listing what may not: when somebody adds a new secret field next year, it stays inside by default.
+
+**Try it:** add a `"diagnosis"` field to the patient. Check that it does not appear in the reply.
 
 ## Resume line
 

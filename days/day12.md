@@ -2,6 +2,14 @@
 
 > Track: Payments · Time: 3–4 hours · Builds: forge vs sign webhooks; double-charge; refund abuse
 
+## In plain words
+
+**Webhook:** the payment company phones your shop: "Order 7 is paid." Would you ship goods because a voice on the phone said so? You would ask for the code word first. That code word is the **signature**.
+
+**Idempotency:** a lift button. Press it five times and one lift comes. A pay button must work the same way.
+
+:::sim webhook
+
 ## Learn
 
 Day 11 was the cart. Today is the money-movement machinery, where the subtle, expensive bugs live.
@@ -52,6 +60,53 @@ curl -s -b $J -H "X-Signature: $S" localhost:8095/webhook -d '{"order":"x"}'
 ```
 
 Read `FLAW 4/5/6` against their fixes. This is your strongest portfolio piece: a documented attack-and-fix of a payment flow.
+
+## Real case, step by step: coffee money from thin air
+
+1. **The feature.** In 2015 you could move money between your own Starbucks gift cards on the website.
+2. **The idea.** The security researcher Egor Homakov wondered what happens if the *same* transfer is sent twice at the *same* moment.
+3. **The race.** Both requests asked "is there 5 dollars on card A?". Both got "yes", because neither had finished yet. Both then added 5 dollars to card B.
+4. **The proof.** He bought something in a shop to show that the extra money was real, then paid the difference back from his own card.
+5. **The report.** Reaching the right person took him several attempts. The hole was fixed after about ten days.
+
+**What to copy:** "check, then act" is two steps, and something can happen in between. Let the database do both in one step, such as `UPDATE cards SET balance = balance - 5 WHERE id = ? AND balance >= 5`, and look at whether a row really changed.
+
+## Code along: stamp, check, and never charge twice
+
+```python run want="real message: True|forged message: False|charged once: 4200"
+import hashlib, hmac
+
+SECRET = b"shared-with-the-payment-company"
+
+def stamp(message):
+    return hmac.new(SECRET, message.encode(), hashlib.sha256).hexdigest()
+
+def genuine(message, signature):
+    return hmac.compare_digest(stamp(message), signature)
+
+message = "order 7 paid"
+signature = stamp(message)
+print("real message:", genuine(message, signature))
+print("forged message:", genuine("order 8 paid", signature))
+
+seen = set()
+charged = 0
+def pay(key, amount):
+    global charged
+    if key in seen:
+        return "already done"
+    seen.add(key)
+    charged = charged + amount
+    return "charged"
+
+print(pay("click-9f2c", 4200))
+print(pay("click-9f2c", 4200))     # the wifi dropped, so she clicked again
+print("charged once:", charged)
+```
+
+**Line by line:** `hmac` mixes the secret into the fingerprint, so only someone who knows the secret can make a valid one. `compare_digest` takes the same time for right and wrong guesses, so an attacker learns nothing from the stopwatch.
+
+**Try it:** Mallory records a *real* message and sends it again tomorrow. The stamp is still valid. Add a time to the message and refuse old ones.
 
 ## Resume line
 

@@ -2,6 +2,14 @@
 
 > Track: Data · Time: 3–4 hours · Builds: tokenization/masking + tested encrypted backup
 
+## In plain words
+
+A cloakroom takes your coat and gives you a ticket. If somebody steals the ticket stubs, they have paper, not coats. **Tokenization** does that with card numbers.
+
+And backups are a fire drill. Having a plan on the wall is not the same as having walked down the stairs.
+
+:::sim tokens
+
 ## Learn
 
 Yesterday you saw how data leaks. Today you make a leak worthless.
@@ -49,6 +57,47 @@ openssl enc -d -aes-256-cbc -pbkdf2 -pass file:backup.key -in records.tgz.enc | 
 ```
 
 Three `OK` lines prove the restore is byte-identical. Note that the backup is useless without the key — so the key's storage and rotation is now part of your DR plan.
+
+## Real case, step by step: five backup methods, none of them working
+
+1. **31 January 2017, late evening.** GitLab, which stores code for thousands of teams, was slow. An engineer had been working on the database for hours.
+2. **The slip.** They wanted to empty the *spare* database server. The window they typed in belonged to the *live* one. They noticed within a second or two. About 300 gigabytes had already shrunk to 4.5.
+3. **The backups.** Automatic dumps had been failing silently because of a version mismatch, and the warning emails were being rejected. Other methods were not switched on, or did not cover the database.
+4. **The rescue.** By luck, someone had made a copy by hand about six hours earlier, for a test.
+5. **The honesty.** GitLab streamed the repair live on video and published a full account without blaming the engineer. About six hours of new data was lost, including some 5,000 projects.
+
+**What to copy:** make live and spare systems look different on screen. Get an alarm when a backup does **not** arrive. Restore one every month and time it.
+
+## Code along: tokenise, then prove a restore
+
+```python run want="shop keeps|restore verified: True"
+import hashlib, secrets
+
+vault = {}                                  # separate, locked, watched
+
+def tokenise(card):
+    token = "tok_" + secrets.token_hex(8)
+    vault[token] = card
+    return {"token": token, "last4": card[-4:]}
+
+row = tokenise("4242424242424242")          # a published test number
+print("shop keeps:", row)
+
+# Backups: a fingerprint proves that the copy is identical.
+def fingerprint(data):
+    return hashlib.sha256(repr(sorted(data.items())).encode()).hexdigest()
+
+records = {"1": "patient 1", "2": "patient 2"}
+before = fingerprint(records)
+backup = dict(records)                      # make the copy
+records.clear()                             # disaster
+records = dict(backup)                      # restore
+print("restore verified:", fingerprint(records) == before)
+```
+
+**Line by line:** `card[-4:]` takes the last four characters. `secrets.token_hex` makes random text that cannot be guessed. The token is **not** a scrambled card number, so there is nothing to unscramble.
+
+**Try it:** damage one record in the backup before restoring. Does the last line notice?
 
 ## Resume line
 

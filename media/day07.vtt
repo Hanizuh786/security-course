@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:02.600 --> 00:00:04.480
+A shop shows customer reviews.
+
+00:00:04.480 --> 00:00:07.237
+Mallory writes one, but it is not a review.
+
+00:00:07.237 --> 00:00:08.616
+It is a tiny program.
+
+00:00:09.066 --> 00:00:10.361
+Amira opens the page.
+
+00:00:10.361 --> 00:00:14.804
+Her browser cannot tell that a stranger wrote that part, so it runs it.
+
+00:00:15.254 --> 00:00:17.982
+In 2018, this idea hit British Airways.
+
+00:00:17.982 --> 00:00:22.529
+Attackers added about twenty two lines of script to its website.
+
+00:00:22.979 --> 00:00:28.760
+For two weeks, as customers typed their card details, the script quietly sent a copy to the thieves.
+
+00:00:29.210 --> 00:00:32.840
+Treat everything a user types as text, never as code.
+
+00:00:32.840 --> 00:00:36.058
+Swap the special characters for harmless ones.
+
+00:00:36.508 --> 00:00:41.458
+Then add a second wall: a rule telling the browser which scripts are allowed to run at all.
+

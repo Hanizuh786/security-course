@@ -2,6 +2,14 @@
 
 > Track: Foundations · Time: 3 hours · Builds: change-control lab (git)
 
+## In plain words
+
+Think of your home. A **lock** keeps strangers out (confidentiality). A **seal** on a jar tells you if somebody opened it (integrity). A **spare key** gets you in when you lose yours (availability). Every security measure you will ever meet does one of those three jobs.
+
+When you look at a new feature, do not ask "is it secure?". Nobody can answer that. Ask "who could misuse this, and what would they get?".
+
+:::sim cia
+
 ## Learn
 
 Security is not a product you add. It is a property you argue for. The argument has a shape, and once you see it you can apply it to any system you build.
@@ -74,6 +82,48 @@ git diff --quiet known-good && echo "rolled back to known-good"
 ```
 
 You just used version control (detective), an automated policy check (preventive), and a tested backout (corrective) — the same pattern a CI security gate uses.
+
+## Real case, step by step: 45 minutes that broke a company
+
+No attacker appears in this story. It is still a security lesson, because integrity and availability both failed.
+
+1. **The change.** On 1 August 2012 the trading firm Knight Capital put new software on its servers. There were eight. One was missed.
+2. **The trap.** The new code reused an old on/off flag. On the forgotten server, that flag still woke up a test function that had been dead for years.
+3. **The warnings.** Before the market opened, the system sent staff 97 emails that mentioned an error. Nobody treated them as alarms.
+4. **The opening bell.** The old function bought and sold millions of shares by mistake.
+5. **The undo that made it worse.** Under pressure, the team removed the new code from the seven good servers. Now all eight ran the old function.
+6. **The bill.** Over 460 million dollars, in about 45 minutes. (Source: US Securities and Exchange Commission order, October 2013.)
+
+**What to copy:** check that a change reached *every* machine, delete dead code, make alarms look like alarms, and practise the undo before you need it.
+
+## Code along: a policy gate
+
+This is the guard rail from today's lab, written in Python. It reads firewall rules and refuses the dangerous one.
+
+```python run want="REJECT|2 problems"
+rules = [
+    "allow 443 from any",
+    "allow 22 from any",
+    "allow 22 from 10.20.99.5",
+    "allow 3306 from any",
+]
+private_ports = ["22", "3306"]
+problems = 0
+
+for rule in rules:
+    word, port, _, source = rule.split()
+    if source == "any" and port in private_ports:
+        print("REJECT:", rule)
+        problems = problems + 1
+    else:
+        print("ok:    ", rule)
+
+print(problems, "problems found")
+```
+
+**Line by line:** `rule.split()` cuts a sentence into words. The four names on the left catch the four words. `in` asks "is this value in the list?". Port 443 is the public website, so `any` is fine there. Port 22 is remote control of the server, so it is not.
+
+**Try it:** add a rule that opens port 6379 to everyone. Why is it accepted? Fix the policy.
 
 ## Resume line
 
