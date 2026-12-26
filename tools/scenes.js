@@ -217,6 +217,38 @@ const SCENES=[
  ['n','To make a choice, we use if. If this is true, do that. Otherwise, do something else.',[['clear'],['in','bot',.02],['set','bot','mood','happy'],['in','p',.05],['wipe','p',0],['type','p','if qty < 1:',.25],['type','p','    print("No thanks")',.45],['type','p','else:',.65],['type','p','    print("Order placed")',.78]]],
  ['bot','Minus three? No thanks!',[['set','bot','pose','wave']]],
  ['n','You just wrote your first security check. Boxes, choices, and repeating. Everything else is built from those.',[['in','a',.05],['set','a','pose','up',.3],['stamp','YOUR TURN',620,470,'ok',.7]]]]},
+{id:'inside',label:'Programming · Lesson 11',title:'What happens inside when a line runs',tint:'#7fe3ff',bg:'dc',host:'amira',poster:3,
+ cast:{a:A(170),bot:['robot',1090,560,1.05,{name:'Python'}],p:PN(630,280,600,320,'one line of code'),chip:['chip',1060,330,1.8,{text:'CPU'}],t1:['box',330,330,1.3,{text:'price'}],t2:['box',520,330,1.3,{text:'*'}],t3:['box',710,330,1.3,{text:'2'}],l:['label',520,470,1,{text:'three of its tokens',fs:32}],os:['server',980,560,1.1,{name:'Operating system'}],pc:['pc',420,340,1.6,{text:'84'}]},
+ beats:[
+ ['a','I typed one line. What really happens now?',[['in','a',0],['in','p',.2],['type','p','print(price * 2)',.4]]],
+ ['n','First, Python reads letters. It cuts them into words, called tokens, just as you do when you read a sentence.',[['clear'],['in','t1',.35],['in','t2',.45],['in','t3',.55],['in','l',.65]]],
+ ['n','Next it works out what belongs together. Multiply first, then print. A typing mistake is caught right here.',[['clear'],['in','bot',.02],['in','p',.05],['wipe','p',0],['type','p','print',.15],['type','p','  multiply',.35],['type','p','    price',.5],['type','p','    2',.6]]],
+ ['n','Then it writes a list of tiny steps, called bytecode. Fetch the price. Fetch two. Multiply. Call print.',[['wipe','p',0],['type','p','LOAD_NAME   price',.35],['type','p','LOAD_CONST  2',.5],['type','p','BINARY_OP   *',.65],['type','p','CALL        print',.8]]],
+ ['bot','Forty two times two is eighty four!',[['set','bot','pose','wave']]],
+ ['n','Each tiny step becomes many instructions for the processor. It does billions of them every second.',[['clear'],['in','chip',.1],['set','chip','x',640,0,0],['shake','chip',.5],['shake','chip',.75]]],
+ ['n','But your program may not touch the screen itself. It has to ask the operating system. That request is a system call.',[['clear'],['in','a',.02],['in','os',.1],['fly','mail','a','os','write: 84',.6,1.4]]],
+ ['n','The operating system checks, and shows the number. That checkpoint is also where security lives.',[['clear'],['in','pc',.25],['in','os',.02],['fly','coin','os','pc','84',.15,1],['stamp','ALLOWED',420,520,'ok',.65]]]]},
+{id:'journey',label:'Programming · Lesson 12',title:'One click, all the way to the backend',tint:'#e0b15a',bg:'shop',host:'amira',poster:4,
+ cast:{a:A(150),dns:['globe',640,300,1.5,{}],ld:['label',640,430,1,{text:'DNS: the phone book',fs:28}],lk:['lock',640,300,1.4,{}],ll:['label',640,430,1,{text:'TLS: a private line',fs:28}],srv:SRV(660,'Application'),srv2:SRV(1080,'Shop'),db:['db',1080,330,1.6,{text:'orders'}],p:PN(560,280,600,330,'the server checks'),pc:['pc',640,330,1.6,{text:'Thank you!',color:'#1f7d4f'}]},
+ beats:[
+ ['a','I press Buy. One second later it says thank you. What happened in between?',[['in','a',0],['set','a','pose','point',.1]]],
+ ['n','First the browser asks for directions. A name like shop dot example has to become a number.',[['in','dns',.15],['in','ld',.2],['fly','mail','a','dns','shop.example?',.35,1.3],['fly','mail','dns','a','203.0.113.10',.7,1.3]]],
+ ['n','Then both sides agree on a secret key, so nobody on the way can read along.',[['clear'],['in','a',.02],['in','srv2',.02],['in','lk',.2],['in','ll',.25],['fly','key','a','srv2','hello',.4,1.2]]],
+ ['n','Now the order travels to the backend. That is the part of the shop you never see.',[['clear'],['in','a',.02],['in','srv',.05],['in','db',.1],['fly','mail','a','srv','order: 1 x A1',.3,1.5]]],
+ ['n','The application checks everything. Who are you? Are you allowed? And what does it really cost?',[['clear'],['in','srv2',.02],['in','p',.1],['type','p','+ logged in?      yes',.3],['type','p','+ allowed?        yes',.5],['type','p','+ price           4200',.75]]],
+ ['n','Only then does it write to the database, as one complete step. Either all of it is saved, or nothing.',[['clear'],['in','srv',.02],['in','db',.02],['fly','doc','srv','db','save order',.25,1.3],['stamp','COMMITTED',1080,490,'ok',.6]]],
+ ['srv','Saved. Here is your answer!',[['in','a',0],['fly','mail','srv','a','200 OK',.3,1.2]]],
+ ['n','All of that often takes less than a quarter of a second. And every stop on the way is a place to check, or to attack.',[['clear'],['in','a',.02],['in','pc',.05],['set','a','pose','up']]]]},
+{id:'patterns',label:'Programming · Lesson 13',title:'Design patterns: good ideas with names',tint:'#ff8fa3',bg:'office',host:'sam',poster:3,
+ cast:{s:S(160),a:A(1090),p:PN(620,290,600,340,'patterns you will meet'),bell:['bell',300,320,1.3,{ring:1}],l0:['label',300,450,1,{text:'order paid',fs:28}],m:['mail',900,170,1,{}],bx:['box',900,320,1,{}],sh:['shield',900,470,1,{}],d1:['door',400,330,1,{text:'too many?',open:1}],d2:['door',640,330,1,{text:'logged in?',open:1}],d3:['door',880,330,1,{text:'allowed?'}],mal:['mallory',150,560,1,{name:'Mallory',mood:'evil'}],c1:['card',420,300,1.2,{}],c2:['phone',660,310,1,{text:'Pay'}],c3:['coin',880,300,1.4,{}],l1:['label',650,450,1,{text:'different ways, same plug',fs:30}]},
+ beats:[
+ ['n','Builders do not invent the staircase again for every house. Programmers do not either.',[['in','s',.05],['in','a',.1]]],
+ ['s','A design pattern is a good answer to a problem that keeps coming back. It has a name, so we can talk about it.',[['in','p',.1],['type','p','Observer',.3],['type','p','Middleware chain',.45],['type','p','Strategy',.6],['type','p','Repository',.75]]],
+ ['n','Observer. An order is paid, and everyone who asked gets told. The email, the warehouse, the fraud check.',[['clear'],['in','bell',.05],['in','l0',.08],['in','m',.4],['in','bx',.5],['in','sh',.6],['fly','dot','bell','m','',.45,1],['fly','dot','bell','bx','',.58,1],['fly','dot','bell','sh','',.7,1]]],
+ ['n','Middleware. Every request walks through the same row of doors before it reaches your code.',[['clear'],['in','mal',.02],['in','d1',.15],['in','d2',.25],['in','d3',.35],['fly','mail','mal','d3','/admin',.5,1.7,.9]]],
+ ['mal','Two doors open, and the third says no.',[['set','mal','mood','worried'],['stamp','403 FORBIDDEN',880,500,'ok',.5]]],
+ ['n','Strategy. Card, phone or voucher. The checkout does not care, because they all plug in the same way.',[['clear'],['in','c1',.15],['in','c2',.3],['in','c3',.42],['in','l1',.65]]],
+ ['s','Do not collect patterns like stamps. Feel the problem first. Then the pattern makes sense.',[['clear'],['in','s',.02],['in','a',.02],['set','s','pose','point'],['stamp','PROBLEM FIRST',640,320,'warn',.5]]]]},
 ];
 /* actors that speak must use their cast id */
 for(const s of SCENES) for(const b of s.beats){ if(b[0]==='sam'&&!s.cast.sam&&s.cast.s) b[0]='s'; if(b[0]==='amira'&&!s.cast.amira&&s.cast.a) b[0]='a';

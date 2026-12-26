@@ -9,7 +9,7 @@ Hacking is mostly paying attention. You look at how something works, ask "what i
 There are two ways in:
 
 - **You already write code.** Go day by day from here.
-- **You have never written code.** Open **Programming from zero** in the menu first. Ten short lessons, all in your browser, nothing to install. Then come back. Every day also ends with a small **Code along** you can run on the page.
+- **You have never written code.** Open **Programming from zero** in the menu first. Thirteen short lessons, all in your browser, nothing to install. Then come back. Every day also ends with a small **Code along** you can run on the page.
 
 Four people appear in every video: **Sam** tests systems with permission, **Amira** builds the shop, **Dr Chen** depends on the clinic's records, and **Mallory** is the attacker. (Security textbooks have used the name Mallory for a malicious attacker for decades.)
 

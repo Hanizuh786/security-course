@@ -7,7 +7,7 @@ penetration-test report and portfolio pieces at the end.
 Open **`index.html`** in a browser, or host the folder on GitHub Pages (see Day 20).
 
 Every day has a narrated cartoon, a plain-words summary, a live simulator, a real incident told
-step by step, a hands-on lab, runnable Python and a quiz. New to code? Ten **Programming from
+step by step, a hands-on lab, runnable Python and a quiz. New to code? Thirteen **Programming from
 zero** lessons come first, and everything in them runs in the browser.
 
 ## Layout
@@ -16,10 +16,10 @@ zero** lessons come first, and everything in them runs in the browser.
 security-course/
 ├── index.html        the course site
 ├── days/             day00-day20, Markdown
-├── code/             lesson01-lesson10, programming for beginners
-├── media/            22 cartoons (MP4), captions (VTT), posters
-├── sims.js           the 21 live simulators
-├── runner.js, py-worker.js   the Python boxes ("Run", "Watch it run")
+├── code/             lesson01-lesson13, programming for beginners
+├── media/            25 cartoons (MP4 and WebM), captions (VTT), posters
+├── sims.js           the 24 live simulators
+├── runner.js, py-worker.js   the Python boxes ("Run", "Watch it run", "Look inside this line")
 ├── vendor/           marked (MIT) and Pyodide (MPL-2.0), kept here so no CDN is needed for code
 ├── tools/            the animation engine, video scripts and renderer
 ├── labs/             runnable labs (Python standard library + OpenSSL + Nmap)

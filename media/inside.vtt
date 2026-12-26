@@ -1,0 +1,62 @@
+WEBVTT
+
+00:00:02.600 --> 00:00:03.636
+I typed one line.
+
+00:00:03.636 --> 00:00:05.160
+What really happens now?
+
+00:00:05.610 --> 00:00:07.336
+First, Python reads letters.
+
+00:00:07.336 --> 00:00:12.329
+It cuts them into words, called tokens, just as you do when you read a sentence.
+
+00:00:12.780 --> 00:00:15.116
+Next it works out what belongs together.
+
+00:00:15.116 --> 00:00:16.752
+Multiply first, then print.
+
+00:00:16.752 --> 00:00:19.030
+A typing mistake is caught right here.
+
+00:00:19.480 --> 00:00:22.817
+Then it writes a list of tiny steps, called bytecode.
+
+00:00:22.817 --> 00:00:23.888
+Fetch the price.
+
+00:00:23.888 --> 00:00:24.580
+Fetch two.
+
+00:00:24.580 --> 00:00:25.210
+Multiply.
+
+00:00:25.210 --> 00:00:25.966
+Call print.
+
+00:00:26.416 --> 00:00:28.485
+Forty two times two is eighty four!
+
+00:00:28.935 --> 00:00:32.544
+Each tiny step becomes many instructions for the processor.
+
+00:00:32.544 --> 00:00:34.930
+It does billions of them every second.
+
+00:00:35.380 --> 00:00:38.353
+But your program may not touch the screen itself.
+
+00:00:38.353 --> 00:00:40.538
+It has to ask the operating system.
+
+00:00:40.538 --> 00:00:42.419
+That request is a system call.
+
+00:00:42.870 --> 00:00:45.803
+The operating system checks, and shows the number.
+
+00:00:45.803 --> 00:00:48.502
+That checkpoint is also where security lives.
+

@@ -1,0 +1,50 @@
+WEBVTT
+
+00:00:02.600 --> 00:00:05.951
+Builders do not invent the staircase again for every house.
+
+00:00:05.951 --> 00:00:07.485
+Programmers do not either.
+
+00:00:07.935 --> 00:00:12.456
+A design pattern is a good answer to a problem that keeps coming back.
+
+00:00:12.456 --> 00:00:15.039
+It has a name, so we can talk about it.
+
+00:00:15.489 --> 00:00:16.021
+Observer.
+
+00:00:16.021 --> 00:00:19.093
+An order is paid, and everyone who asked gets told.
+
+00:00:19.093 --> 00:00:21.633
+The email, the warehouse, the fraud check.
+
+00:00:22.083 --> 00:00:22.680
+Middleware.
+
+00:00:22.680 --> 00:00:26.968
+Every request walks through the same row of doors before it reaches your code.
+
+00:00:27.418 --> 00:00:29.701
+Two doors open, and the third says no.
+
+00:00:30.151 --> 00:00:30.687
+Strategy.
+
+00:00:30.687 --> 00:00:32.115
+Card, phone or voucher.
+
+00:00:32.115 --> 00:00:36.103
+The checkout does not care, because they all plug in the same way.
+
+00:00:36.553 --> 00:00:38.840
+Do not collect patterns like stamps.
+
+00:00:38.840 --> 00:00:40.364
+Feel the problem first.
+
+00:00:40.364 --> 00:00:42.270
+Then the pattern makes sense.
+

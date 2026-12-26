@@ -1,0 +1,56 @@
+WEBVTT
+
+00:00:02.600 --> 00:00:03.302
+I press Buy.
+
+00:00:03.302 --> 00:00:05.409
+One second later it says thank you.
+
+00:00:05.409 --> 00:00:06.930
+What happened in between?
+
+00:00:07.380 --> 00:00:09.741
+First the browser asks for directions.
+
+00:00:09.741 --> 00:00:13.034
+A name like shop dot example has to become a number.
+
+00:00:13.484 --> 00:00:17.964
+Then both sides agree on a secret key, so nobody on the way can read along.
+
+00:00:18.414 --> 00:00:20.518
+Now the order travels to the backend.
+
+00:00:20.518 --> 00:00:23.022
+That is the part of the shop you never see.
+
+00:00:23.472 --> 00:00:25.316
+The application checks everything.
+
+00:00:25.316 --> 00:00:26.021
+Who are you?
+
+00:00:26.021 --> 00:00:26.943
+Are you allowed?
+
+00:00:26.943 --> 00:00:28.570
+And what does it really cost?
+
+00:00:29.020 --> 00:00:32.726
+Only then does it write to the database, as one complete step.
+
+00:00:32.726 --> 00:00:35.058
+Either all of it is saved, or nothing.
+
+00:00:35.508 --> 00:00:35.944
+Saved.
+
+00:00:35.944 --> 00:00:37.470
+Here is your answer!
+
+00:00:37.920 --> 00:00:41.239
+All of that often takes less than a quarter of a second.
+
+00:00:41.239 --> 00:00:44.854
+And every stop on the way is a place to check, or to attack.
+

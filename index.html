@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>20 Days to Offensive Security</title>
-<meta name="claude:search" content="A 20-day hands-on offensive security course for a full-stack developer. Read daily lessons, run local labs, and take quizzes covering web and API hacking, payment-gateway security, data protection, and AI/LLM security, ending in a penetration-test report. Every day has a narrated cartoon, a live simulator and Python that runs in the page, plus a ten-lesson programming course for complete beginners.">
+<meta name="claude:search" content="A 20-day hands-on offensive security course for a full-stack developer. Read daily lessons, run local labs, and take quizzes covering web and API hacking, payment-gateway security, data protection, and AI/LLM security, ending in a penetration-test report. Every day has a narrated cartoon, a live simulator and Python that runs in the page, plus a thirteen-lesson programming course for complete beginners.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -80,6 +80,14 @@ article .run pre{margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;fon
 .tcode{max-height:360px;overflow:auto;font:14px/1.75 "JetBrains Mono",monospace;background:var(--code);border-radius:10px;padding:8px 0}.tcode>div{display:flex;white-space:pre;min-width:max-content;padding-right:12px}.tcode i{width:38px;flex:none;text-align:right;padding-right:10px;color:#7d6b8c;font-style:normal}.tcode .on{background:#5a3d10;color:#ffe9bf}
 .tcap{font-size:14px;color:var(--mut);margin-bottom:8px}.boxes{display:flex;flex-wrap:wrap;gap:8px}.vbox{border:2px solid var(--dusk);border-radius:10px;overflow:hidden;max-width:100%;font:14px "JetBrains Mono",monospace}.vbox b{display:block;background:var(--dusk);color:#1a0f1f;padding:3px 9px}.vbox span{display:block;padding:7px 9px;overflow-wrap:anywhere}.vbox.new{border-color:#ffc866;animation:pop .35s}.vbox.new b{background:#ffc866}@keyframes pop{0%{transform:scale(.8)}}
 .tbar{grid-column:1/-1}
+.inside{margin-top:12px}.inside[hidden]{display:none}.xr{padding-left:1.4em;margin:0}.xr>li{margin:0 0 22px}.xr h4{margin:0 0 4px;font:600 17px Inter;color:var(--ink)}.sim .xr h4{color:var(--ink);font-size:17px}.xr p{margin:.3em 0}
+.chips2{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.chips2 span{padding:5px 8px;border-radius:8px;background:var(--bg);text-align:center;font:14px "JetBrains Mono",monospace}.chips2 b,.chips2 i,.chips2 small{display:block;font-style:normal}.chips2 i{color:#ffc866}.chips2 small{color:var(--mut);font-size:13px}
+.tk span{border-bottom:4px solid var(--dusk)}.tk .k-number{border-color:#ffc866}.tk .k-text{border-color:#79d6a0}.tk .k-sign{border-color:var(--rose)}.tk .k-keyword{border-color:#7fe3ff}
+.tree{overflow-x:auto;font:14px/1.8 "JetBrains Mono",monospace;background:var(--code);border-radius:10px;padding:10px 12px;white-space:nowrap}.tree small,.ops small{color:var(--mut);font:14px Inter}
+.vm{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}@media(min-width:620px){.vm{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}.ops{max-height:330px;overflow:auto;background:var(--code);border-radius:10px;padding:6px}.ops button{display:block;width:100%;min-height:44px;text-align:left;background:none;border:0;border-radius:8px;color:var(--ink);font:14px "JetBrains Mono",monospace;padding:6px 9px;cursor:pointer}.ops small{display:block}.ops .on{background:#5a3d10}
+.stk{background:var(--bg);border-radius:10px;padding:10px}.stk small{color:var(--mut)}.stk div{display:flex;flex-direction:column;justify-content:flex-end;min-height:150px;gap:4px;margin:6px 0;padding-bottom:4px;border-bottom:4px solid var(--dusk)}.stk span{padding:7px;border-radius:7px;background:var(--panel2);text-align:center;font:14px "JetBrains Mono",monospace;overflow-wrap:anywhere}.stk .top{background:#ffc866;color:#2a1a05}.stk em{color:var(--mut);text-align:center}
+.hop{display:grid;grid-template-columns:128px minmax(0,1fr) 64px;gap:2px 10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.hop p{grid-column:1/-1;margin:0;font:14px "JetBrains Mono",monospace;overflow-wrap:anywhere}.hop small{grid-column:1/-1;color:var(--mut);font-size:14px}.wf{position:relative;height:12px;border-radius:6px;background:var(--bg);overflow:hidden}.wf i{position:absolute;top:0;bottom:0;background:var(--rose);border-radius:6px}.hop strong{text-align:right;font-size:14px}
+.nodes{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:12px 0}.node{padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);transition:transform .2s}.node b,.node small{display:block}.node small{color:var(--mut);font-size:14px}.node.hit{border-color:#79d6a0;transform:translateY(-4px)}.node.stop{border-color:var(--rose)}.node.gone{border-style:dashed;opacity:.6}
 nav.days h2{font:600 14px Inter;color:var(--mut);margin:14px 10px 6px}
 @media(max-width:899px){nav.days{display:none}}
 
@@ -158,7 +166,7 @@ hr{border:0;border-top:1px solid var(--line);margin:2em 0}
     <h1>20 Days to Offensive Security</h1>
     <p>Watch a short cartoon, try the attack in a live simulator, then do it for real on your own machine. Web, payments, data and AI, ending with a penetration-test report for your resume.</p>
     <div class="start"><button class="btn primary" data-day="0">I can code: start at Day 0</button><button class="btn" data-day="c1">New to programming: start here</button></div></div>
-    <figure><video controls playsinline preload="none" poster="media/day00.jpg" src="media/day00.mp4"><track kind="captions" srclang="en" label="English" src="media/day00.vtt" default></video><figcaption>Meet the cast (under a minute, with sound)</figcaption></figure></div>
+    <figure><video controls playsinline preload="none" poster="media/day00.jpg"><source src="media/day00.mp4?v=2" type="video/mp4"><source src="media/day00.webm?v=2" type="video/webm"><track kind="captions" srclang="en" label="English" src="media/day00.vtt" default></video><figcaption>Meet the cast (under a minute, with sound)</figcaption></figure></div>
     <div class="bar"><span id="barfill"></span></div>
     <div class="barlabel" id="barlabel">0 of 21 days complete</div>
   </header>
@@ -176,8 +184,8 @@ hr{border:0;border-top:1px solid var(--line);margin:2em 0}
 
 <script src="vendor/marked.min.js"></script>
 <script src="tools/engine.js"></script>
-<script src="sims.js"></script>
-<script src="runner.js"></script>
+<script src="sims.js?v=2"></script>
+<script src="runner.js?v=2"></script>
 <script>
 {
   const DAYS = [
@@ -203,7 +211,7 @@ hr{border:0;border-top:1px solid var(--line);margin:2em 0}
     [19,"Incident response","Blue team","#7ad6b0"],
     [20,"Capstone & report","Capstone","#f3eef6"],
   ];
-  const CODE=["Your first program","Variables","Choices: if","Lists and loops","Functions","Dictionaries","Working with text","Errors","How the web works","Build, break, fix"].map((t,i)=>["c"+(i+1),t,"Programming from zero","#7fe3ff"]);
+  const CODE=["Your first program","Variables","Choices: if","Lists and loops","Functions","Dictionaries","Working with text","Errors","How the web works","Build, break, fix","Inside one line","A click to the backend","Design patterns"].map((t,i)=>["c"+(i+1),t,"Programming from zero","#7fe3ff"]);
   const ALL=[...CODE,...DAYS];
   const KEY="osec.progress.v1";
   const content=document.getElementById("content");
@@ -259,7 +267,7 @@ hr{border:0;border-top:1px solid var(--line);margin:2em 0}
   marked.use({renderer:{code({text,lang}){
     if(/^python run/.test(lang||"")) return codeBox(text,(lang.match(/want="(.*)"$/)||[])[1]);
     return `<pre><code>${esc(text)}</code></pre>`; }}});
-  const film=(id,t)=>`<figure class="vid"><video controls playsinline preload="none" poster="media/${id}.jpg" src="media/${id}.mp4" aria-label="Cartoon: ${esc(t)}"><track kind="captions" srclang="en" label="English" src="media/${id}.vtt" default></video><figcaption>Watch first: the idea in under a minute. Captions are on.</figcaption></figure>`;
+  const film=(id,t)=>`<figure class="vid"><video controls playsinline preload="none" poster="media/${id}.jpg" aria-label="Cartoon: ${esc(t)}"><source src="media/${id}.mp4?v=2" type="video/mp4"><source src="media/${id}.webm?v=2" type="video/webm"><track kind="captions" srclang="en" label="English" src="media/${id}.vtt" default></video><figcaption>Watch first: the idea in under a minute. Captions are on.</figcaption></figure>`;
 
   async function open(n,quiet){
     const isCode=(n+"")[0]==="c", file=isCode?`code/lesson${n.slice(1).padStart(2,"0")}.md`:`days/day${String(n).padStart(2,"0")}.md`;
@@ -278,7 +286,7 @@ hr{border:0;border-top:1px solid var(--line);margin:2em 0}
     html=html.replace(/<p>\u0000S(\w+)\u0000<\/p>/g,(_,s)=>simHTML(s));
     html=html.replace(/<p>\u0000Q(\d+)\u0000<\/p>/g,(_,i)=>quizHTML(quizzes[+i],n));
     content.innerHTML=html;
-    const id=isCode?(n==="c1"?"code":""):"day"+String(n).padStart(2,"0");
+    const id=isCode?({c1:"code",c11:"inside",c12:"journey",c13:"patterns"}[n]||""):"day"+String(n).padStart(2,"0");
     if(id) (content.querySelector("blockquote")||content.firstElementChild).insertAdjacentHTML("afterend",film(id,ALL.find(d=>d[0]===n)[1]));
     simInit(content);
     content.querySelectorAll("table").forEach(t=>{ const w=document.createElement("div"); w.className="tablewrap"; t.replaceWith(w); w.appendChild(t); });
@@ -305,6 +313,14 @@ hr{border:0;border-top:1px solid var(--line);margin:2em 0}
   });
 
   document.addEventListener("click",e=>{ const c=e.target.closest("button[data-day]"); if(c) open(c.dataset.day[0]==="c"?c.dataset.day:+c.dataset.day); });
+
+  /* neither format worked: say so, and offer the files directly */
+  document.addEventListener("error",e=>{ const v=e.target.closest&&e.target.closest("video"); if(!v||e.target.tagName==="TRACK") return;
+    if(e.target.tagName==="SOURCE"&&e.target!==[...v.querySelectorAll("source")].pop()) return;
+    const cap=v.parentNode.querySelector("figcaption"); if(cap.dataset.err) return; cap.dataset.err=1;
+    const src=[...v.querySelectorAll("source")].map(x=>x.getAttribute("src"));
+    cap.innerHTML=`This video did not load. <button class="btn">Try again</button> or open it directly: <a href="${src[0]}">MP4</a>, <a href="${src[1]}">WebM</a>.`;
+    cap.querySelector("button").onclick=()=>{ delete cap.dataset.err; cap.textContent="Loading again…"; v.load(); v.play().then(()=>cap.textContent="Playing.",()=>{}); }; },true);
 
   renderMap(); renderNav(); progress();
   function route(){ const m=location.hash.match(/^#(day|lesson)(\d+)$/); if(!m) return; const n=m[1]==="day"?+m[2]:"c"+m[2]; if(n!==current&&ALL.some(d=>d[0]===n)) open(n); }

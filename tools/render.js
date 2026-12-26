@@ -19,11 +19,12 @@ const ts=t=>new Date(t*1000).toISOString().slice(11,23);
   /* captions: split long lines at sentence ends */
   let v='WEBVTT\n\n';for(const q of m.beats){const ss=q.txt.match(/[^.?!]+[.?!]+/g)||[q.txt],n=q.txt.length;let t=q.start;for(const x of ss){const d=(q.end-q.start)*x.length/n;v+=`${ts(t)} --> ${ts(t+d)}\n${x.trim().replace(/<\/?[^>]*>/g,'')}\n\n`;t+=d}}fs.writeFileSync(`${out}/${id}.vtt`,v);
   const f=files.flatMap(f=>['-i',f]),mix=m.beats.map((q,j)=>`[${j+1}]adelay=${Math.round(q.start*1000)}:all=1[a${j}]`).join(';')+';'+m.beats.map((_,j)=>`[a${j}]`).join('')+`amix=inputs=${files.length}:normalize=0,apad,loudnorm=I=-17:TP=-2,aresample=44100[a]`;
-  const ff=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-c:v','mjpeg','-framerate',FPS,'-i','-',...f,'-filter_complex',mix,'-map','0:v','-map','[a]','-t',m.total.toFixed(2),'-c:v','libx264','-preset','medium','-crf','25','-pix_fmt','yuv420p','-tune','animation','-c:a','aac','-b:a','80k','-ac','1','-movflags','+faststart',`${out}/${id}.mp4`],{stdio:['pipe','inherit','inherit'],env:{...process.env}});
+  const ff=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-c:v','mjpeg','-framerate',FPS,'-i','-',...f,'-filter_complex',mix,'-map','0:v','-map','[a]','-t',m.total.toFixed(2),'-c:v','libx264','-preset','medium','-crf','21','-pix_fmt','yuv420p','-profile:v','main','-level','3.1','-refs','3','-bf','2','-g','48','-c:a','aac','-ar','48000','-b:a','96k','-ac','2','-movflags','+faststart',`${out}/${id}.mp4`],{stdio:['pipe','inherit','inherit'],env:{...process.env}});
   const N=Math.floor(m.total*FPS),done=new Promise((r,j)=>ff.on('close',c=>c?j(Error('ffmpeg '+c)):r()));
   const cdp=await p.context().newCDPSession(p);
   for(let i=0;i<N;i++){await p.evaluate(t=>go(t),i/FPS);const {data}=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:92,optimizeForSpeed:true});if(!ff.stdin.write(Buffer.from(data,'base64')))await new Promise(r=>ff.stdin.once('drain',r))}
   ff.stdin.end();await done;
+  execFileSync('ffmpeg',['-y','-v','error','-i',`${out}/${id}.mp4`,'-c:v','libvpx-vp9','-crf','36','-b:v','0','-cpu-used','5','-row-mt','1','-c:a','libopus','-b:a','64k',`${out}/${id}.webm`]);
   const pb=m.beats[Math.min(s.poster??2,m.beats.length-1)];await p.evaluate(t=>go(t),pb.end-.05);await p.screenshot({path:`${out}/${id}.jpg`,type:'jpeg',quality:78});
   console.log(id,m.total.toFixed(1)+'s',(fs.statSync(`${out}/${id}.mp4`).size/1e6).toFixed(2)+'MB');
  }await b.close()})();

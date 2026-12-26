@@ -96,7 +96,7 @@ Three questions. Change the program to test your answers.
 2. Mallory tries one password on a thousand accounts. Which counter do you need now?
 3. How would you prove to a colleague that the repair works? (Run the *attack* again. That is called a retest, and you will do it every day from here.)
 
-> **You can code now.** Go to **Day 0**. When a day shows you Python, you will be able to read it, and that puts you ahead of many people who only run tools.
+> **You can code now.** Continue with Lessons 11 to 13 to see what happens under the hood, or go to **Day 0**. When a day shows you Python, you will be able to read it, and that puts you ahead of many people who only run tools.
 
 :::quiz
 Q: Why run the old attack again after a repair?
